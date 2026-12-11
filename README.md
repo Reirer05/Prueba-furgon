@@ -1,5 +1,10 @@
 # Furgón escolar (prototipo web)
 
+- **Versión simple** (raíz): rastreo en vivo real del conductor, ruta recomendada y niños.
+- **Versión completa** (`/completa/`): incluye pagos, perfiles con PIN y más, con datos de ejemplo.
+
+La ubicación compartida viaja cifrada a través de ntfy.sh (servicio público de mensajes).
+
 App web instalable (PWA) para el conductor de un furgón escolar y los apoderados.
 Todos los datos son de ejemplo y se guardan solo en el navegador de cada teléfono.
 

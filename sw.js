@@ -1,6 +1,6 @@
 /* Service worker de Furgón escolar: guarda la app para que abra al instante.
    Sube el número de VERSION cada vez que publiques cambios. */
-const VERSION = 'furgon-v1';
+const VERSION = 'furgon-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
