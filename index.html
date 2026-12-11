@@ -779,7 +779,7 @@ const hav=(a,b)=>{const R=6371000,r=Math.PI/180,dl=(b.lat-a.lat)*r,dg=(b.lng-a.l
 
 /* ---------- Datos (solo en este teléfono) ---------- */
 let S=null;try{S=JSON.parse(localStorage.getItem('furgon-simple-v1'))}catch(e){}
-if(!S||!S.kids)S={role:null,trip:rnd(12),kids:[{id:uid(),name:'Jhon',addr:'Mar del Japón 209, Pudahuel',lat:null,lng:null,tok:rnd(4)}],follow:null};
+if(!S||!S.kids)S={role:null,trip:rnd(12),kids:[{id:uid(),name:'Jhon',addr:'Los Espinos 3286-3200, Santiago',lat:null,lng:null,tok:rnd(4)}],follow:null};
 const save=()=>{try{localStorage.setItem('furgon-simple-v1',JSON.stringify(S))}catch(e){}};
 const placed=()=>S.kids.filter(k=>k.lat!=null);
 const codeOf=k=>S.trip.match(/.{4}/g).join('-')+'-'+k.tok;
