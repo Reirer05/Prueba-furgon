@@ -1281,7 +1281,7 @@ function pagosView(){
 function mailSection(){
   const dis=S.mails.filter(m=>m.status==='no');
   const gm=IS_APP?`<p class="note">Para conectar Gmail abre la versión web en Chrome (${esc(WEB_URL)}): Google no permite iniciar sesión dentro de esta app. Aquí puedes pegar el texto del correo.</p>`
-   :!S.cfg.gid?`<p class="note">Conecta el Gmail del conductor con permiso de <b>solo lectura</b>: la app puede leer correos, pero no enviar, borrar ni cambiar nada. Primero hay que crear un “ID de cliente” gratis en Google Cloud (ver la guía que viene con la app).</p>
+   :!S.cfg.gid?`<p class="note">Conecta el Gmail del conductor con permiso de <b>solo lectura</b>: la app puede leer correos, pero no enviar, borrar ni cambiar nada.</p>
      <form id="f-gid"><label for="gid">ID de cliente de Google</label><input id="gid" placeholder="123456-abc.apps.googleusercontent.com" autocomplete="off"><button style="margin-top:8px">Guardar</button></form>`
    :`<p>${G.token?'Conectado (solo lectura).':'Toca para revisar el correo. La primera vez Google pide permiso.'}${S.cfg.lastMail?` Última revisión: ${dTxt(S.cfg.lastMail.slice(0,10))} ${S.cfg.lastMail.slice(11,16)}.`:''}</p>
      <button id="gcheck" ${G.busy?'disabled':''}>${G.busy?'Revisando…':'Revisar correo ahora'}</button> <button class="link" id="gidreset">Cambiar ID de cliente</button>`;
