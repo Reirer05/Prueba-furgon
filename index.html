@@ -677,7 +677,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 </style>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#151515,#f2f0ea);--mute:light-dark(#5d5a52,#a9a59a);--line:light-dark(#e6e2d6,#2f2e2a);--panel:light-dark(#faf8f1,#1c1b19);--yel:#ffc61a;--red:light-dark(#c8102e,#ff5c70);--grn:light-dark(#12804a,#3ecf7e);--grnbg:light-dark(#e6f5ec,#15301f);--street:light-dark(#f1eee4,#232220)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#151515,#f2f0ea);--mute:light-dark(#5d5a52,#a9a59a);--line:light-dark(#e6e2d6,#2f2e2a);--panel:light-dark(#faf8f1,#1c1b19);--yel:#ffc61a;--red:light-dark(#c8102e,#ff5c70);--redbg:light-dark(#fdecee,#3a1a1f);--grn:light-dark(#12804a,#3ecf7e);--grnbg:light-dark(#e6f5ec,#15301f);--street:light-dark(#f1eee4,#232220)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -685,32 +685,40 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-s
 h1,h2,h3,.status{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
 h2{font-size:26px}
 h3{font-size:20px;margin-top:18px}
-button,input{font:inherit;font-size:16px;color:inherit}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600;background:var(--ink);color:var(--bg)}
 button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 button.sm{min-height:36px;padding:0 12px;font-size:14px}
-button:disabled{opacity:.5}
-button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-input{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+button.link{background:none;color:var(--mute);min-height:32px;padding:0 6px;text-decoration:underline;font-weight:500}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{min-height:120px;resize:vertical}
+input[type=checkbox]{width:auto;min-height:0;margin:0 6px 0 0;accent-color:var(--ink)}
 label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:10px 0 4px}
+label.chk{display:flex;align-items:center;font-weight:500;color:var(--ink)}
 header{background:var(--yel);color:#151515;padding:max(14px,env(safe-area-inset-top)) max(4vw,16px) 14px}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;max-width:1240px;margin:0 auto}
 .top h1{font-size:clamp(28px,5vw,40px)}
 .top p{margin:0;font-weight:500}
 .prof{background:transparent;color:#151515;border:2px solid #151515;min-height:40px;font-size:14px}
-main{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) max(40px,env(safe-area-inset-bottom))}
-.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
-.map{height:min(72vh,600px);min-height:340px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--street)}
+.tabs{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:12px max(4vw,16px) 0;overflow-x:auto}
+.tabs button{background:transparent;color:var(--ink);border:1.5px solid var(--line);flex:none}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:16px max(4vw,16px) max(40px,env(safe-area-inset-bottom))}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.col{display:grid;gap:16px}
+.map{height:min(72vh,620px);min-height:340px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--street);position:sticky;top:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .leaflet-container{font-family:Barlow,sans-serif;background:var(--street)}
-.stop{width:30px;height:30px;border-radius:50%;background:#fff;border:2.5px solid #151515;color:#151515;display:grid;place-items:center;font-weight:700;font-size:14px;box-shadow:0 2px 6px rgb(0 0 0/.3)}
-.stop.up{background:#12804a;border-color:#12804a;color:#fff}
-.stop.no{background:#8b8a85;border-color:#8b8a85;color:#fff}
-.dst{width:34px;height:34px;border-radius:8px;background:#c8102e;border:2.5px solid #fff;color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;box-shadow:0 2px 6px rgb(0 0 0/.35)}
+.stop{min-width:30px;height:30px;padding:0 6px;border-radius:15px;background:#fff;border:2.5px solid #151515;color:#151515;display:grid;place-items:center;font-weight:700;font-size:13px;box-shadow:0 2px 6px rgb(0 0 0/.3);white-space:nowrap}
+.stop.drop{border-radius:8px;background:#c8102e;border-color:#fff;color:#fff}
+.stop.done{background:#12804a;border-color:#12804a;color:#fff}
 .van{filter:drop-shadow(0 2px 3px rgb(0 0 0/.4))}
 .lbl{background:#fff;color:#151515;border:0;box-shadow:0 1px 4px rgb(0 0 0/.25);font-weight:600;padding:2px 6px}
 .status{font-size:clamp(26px,4vw,34px);margin:4px 0 6px}
-.live{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;margin:0}
 .live i{width:10px;height:10px;border-radius:50%;background:#8b8a85}
 .live.on i{background:#ff4b5c;animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.35}}
@@ -718,41 +726,80 @@ main{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) max(40px,env(safe
 .big{width:100%;min-height:56px;font-size:19px;border-radius:14px;margin-top:12px}
 .go{background:var(--grn);color:#fff}
 .stopb{background:var(--red);color:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0 4px}
+.seg button{background:transparent;color:var(--ink);border:1.5px solid var(--line);line-height:1.15;padding:6px 8px}
+.seg button.on{background:var(--yel);color:#151515;border-color:#151515}
 .act{border:2px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
 .act.here{border-color:var(--grn);background:var(--grnbg)}
-.act p{margin:0 0 10px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.act>p{margin:0 0 8px}
+.srow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.srow .mk2{display:flex;gap:6px}
 ol.list{list-style:none;padding:0;margin:8px 0 0}
 ol.list li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
 ol.list .n{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.list .n.drop{border-radius:7px;background:#c8102e;border-color:#c8102e;color:#fff}
 ol.list li.up .n{background:var(--grn);border-color:var(--grn);color:#fff}
 ol.list li.no .n{background:var(--mute);border-color:var(--mute);color:var(--bg)}
 ol.list li.no b{text-decoration:line-through;color:var(--mute)}
 ol.list small{display:block;color:var(--mute);font-size:13px}
 .mk{display:flex;gap:6px}
 .mk button{width:40px;padding:0}
-li.up button[data-mark$="|up"]{background:var(--grn);color:#fff;border-color:var(--grn)}
-li.no button[data-mark$="|no"]{background:var(--red);color:#fff;border-color:var(--red)}
-.kid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.kid .btns{display:flex;flex-wrap:wrap;gap:6px}
+.item{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .btns{display:flex;flex-wrap:wrap;gap:6px}
+.item .note{margin:0}
 .warn{color:var(--red);font-weight:600;font-size:14px}
+.red{color:var(--red)}
 .srch{display:flex;gap:8px}
 .res{list-style:none;padding:0;margin:8px 0 0}
 .res button{width:100%;text-align:left;min-height:44px;padding:8px 12px;margin-bottom:6px;font-weight:500;line-height:1.3;background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.sub{border-left:3px solid var(--yel);padding:2px 0 8px 12px;margin-top:6px}
 .code{font-family:ui-monospace,monospace;font-size:14px;background:var(--street);border-radius:6px;padding:2px 6px;overflow-wrap:anywhere}
 .start{max-width:860px;margin:0 auto}
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:16px}
 .roles form{display:flex;flex-direction:column}
 .roles form>button{margin-top:14px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.sum div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.sum b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:28px;line-height:1.1}
+.pg{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px;background:var(--bg)}
+.pg.debt{border-color:var(--red);background:var(--redbg)}
+.pg h3{margin:0;font-size:22px}
+.pg .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-weight:700;font-size:14px;white-space:nowrap}
+.pill.bad{background:var(--red);color:#fff}
+.pill.ok{background:var(--grn);color:#fff}
+.pill.fav{background:var(--yel);color:#151515}
+.mail{border-left:4px solid var(--yel);background:var(--panel);padding:10px 12px;border-radius:8px;margin-top:8px}
+.mail.ok{border-left-color:var(--grn)}
+.mail>p{margin:0;font-weight:600}
+.mail small{color:var(--mute)}
+.mail pre{white-space:pre-wrap;font:13px/1.4 ui-monospace,monospace;max-height:220px;overflow:auto;background:var(--bg);padding:8px;border-radius:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.pinbox{max-width:380px;margin:12px auto}
+.pinbox input{letter-spacing:.6em;text-align:center;font-size:26px;font-weight:700}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:4px}
+table.mov{width:100%;border-collapse:collapse;font-size:14px}
+table.mov td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.mov td.n{text-align:right;white-space:nowrap;font-weight:600}
+table.mov tr.void td{text-decoration:line-through;color:var(--mute)}
+dialog{border:0;border-radius:16px;padding:0;width:min(540px,calc(100% - 20px));max-height:90vh;background:var(--bg);color:var(--ink);box-shadow:0 10px 40px rgb(0 0 0/.35)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog form{padding:18px;max-height:90vh;overflow:auto}
+dialog h2{margin-bottom:4px}
+.dbtn{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;position:sticky;bottom:-18px;background:var(--bg);padding:10px 0}
 #toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 32px);z-index:2000}
 #toast.on{opacity:1}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.map{height:48vh}}
+.pmark{filter:drop-shadow(0 2px 3px rgb(0 0 0/.35))}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.map{height:46vh;position:relative;top:0}}
 @media(prefers-reduced-motion:reduce){.live.on i{animation:none}}
 </style>
 </head>
 <body>
 <header><div class="top"><div><h1>Furgón escolar</h1><p id="sub">Rastreo del furgón en vivo</p></div><button class="prof" id="prof" hidden>Cambiar perfil</button></div></header>
+<nav class="tabs" id="tabs" hidden></nav>
 <main id="main"><p>Cargando…</p></main>
+<dialog id="dlg"></dialog>
 <div id="toast" role="status"></div>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -762,116 +809,195 @@ li.no button[data-mark$="|no"]{background:var(--red);color:#fff;border-color:var
 //# sourceMappingURL=leaflet.js.map</script>
 <script>
 {
+/* ================= utilidades ================= */
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid=()=>Math.random().toString(36).slice(2,9);
+const uid=()=>Math.random().toString(36).slice(2,10);
 const ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>ABC[b%ABC.length]).join('');
 const kmTxt=m=>(m/1000).toFixed(1).replace('.',',')+' km';
 const minTxt=s=>Math.max(1,Math.round(s/60))+' min';
-const agoTxt=ms=>{const s=Math.round(ms/1000);return s<60?`hace ${s} s`:`hace ${Math.round(s/60)} min`};
-const first=k=>String(k.name).split(' ')[0];
-const DEST={name:'Metro Plaza de Maipú',lat:-33.5103,lng:-70.7570};
+const agoTxt=ms=>{const s=Math.max(0,Math.round(ms/1000));return s<60?`hace ${s} s`:s<3600?`hace ${Math.round(s/60)} min`:`hace ${Math.round(s/3600)} h`};
+const first=n=>String(n||'').trim().split(/\s+/)[0];
+const clp=n=>(n<0?'-':'')+'$'+String(Math.round(Math.abs(+n||0))).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>ymd(new Date());
+const dTxt=s=>s?`${s.slice(8,10)}-${s.slice(5,7)}-${s.slice(0,4)}`:'';
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const mTxt=m=>MES[+m.slice(5,7)-1]+' '+m.slice(0,4);
+function addMonths(s,i){const y=+s.slice(0,4),m0=+s.slice(5,7)-1+i,day=+s.slice(8,10),Y=y+Math.floor(m0/12),M=((m0%12)+12)%12,last=new Date(Y,M+1,0).getDate();return `${Y}-${pad(M+1)}-${pad(Math.min(day,last))}`}
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const OSRM='https://router.project-osrm.org',NOM='https://nominatim.openstreetmap.org',NTFY='https://ntfy.sh';
-const SEND_EVERY=5000;
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
+const IS_APP=location.hostname==='appassets.androidplatform.net';
+const WEB_URL='https://reirer05.github.io/Prueba-furgon/';
+const SEND_MIN=8000,SEND_MAX=30000; // envía la posición cada 8 s como mínimo, y al menos cada 30 s
+let tt;function toast(m,ms){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms||3000)}
 const hav=(a,b)=>{const R=6371000,r=Math.PI/180,dl=(b.lat-a.lat)*r,dg=(b.lng-a.lng)*r;const x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
-/* ---------- Datos (solo en este teléfono) ---------- */
-let S=null;try{S=JSON.parse(localStorage.getItem('furgon-simple-v1'))}catch(e){}
-if(!S||!S.kids)S={role:null,trip:rnd(12),kids:[{id:uid(),name:'Jhon',addr:'Los Espinos 3286-3200, Santiago',lat:null,lng:null,tok:rnd(4)}],follow:null};
-const save=()=>{try{localStorage.setItem('furgon-simple-v1',JSON.stringify(S))}catch(e){}};
-const placed=()=>S.kids.filter(k=>k.lat!=null);
-const codeOf=k=>S.trip.match(/.{4}/g).join('-')+'-'+k.tok;
-const linkOf=k=>location.origin+location.pathname+'?seguir='+encodeURIComponent(codeOf(k))+'&n='+encodeURIComponent(first(k));
+/* ================= datos (solo en este teléfono) ================= */
+const KEY='furgon-v3';
+function seed(){
+  const g={id:uid(),name:'Apoderado de Jhon',phone:'',alias:[],billFrom:null};
+  const home={id:uid(),name:'Casa de Jhon',addr:'Los Espinos 3286, Santiago',lat:null,lng:null};
+  const dst={id:uid(),name:'Metro Plaza de Maipú',addr:'Plaza de Maipú, Maipú',lat:null,lng:null,fb:[-33.5103,-70.757]};
+  return{v:3,role:null,tab:'viaje',trip:rnd(12),mode:'ida',places:[home,dst],guards:[g],
+    kids:[{id:uid(),name:'Jhon',gid:g.id,pick:home.id,drop:dst.id,price:45000,tok:rnd(8)}],
+    cfg:{base:45000,d2:10,d3:15,skip:[],gid:'',gq:'',lastMail:null},charges:[],pays:[],mails:[],pin:null,follow:null};
+}
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||S.v!==3)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('No se pudo guardar en este teléfono')}};
+const place=id=>S.places.find(p=>p.id===id);
+const guard=id=>S.guards.find(g=>g.id===id);
+const kidById=id=>S.kids.find(k=>k.id===id);
+const located=p=>!!p&&p.lat!=null;
+const legs=k=>S.mode==='ida'?[k.pick,k.drop]:[k.drop,k.pick];   // [dónde se recoge, dónde se deja] en este recorrido
+const routable=()=>S.kids.filter(k=>{const[a,b]=legs(k);return located(place(a))&&located(place(b))});
+const famKids=g=>S.kids.filter(k=>k.gid===g.id);
+const codeOf=k=>(S.trip+k.tok).match(/.{4}/g).join('-');
+function linkOf(k){const a=place(k.pick),b=place(k.drop),info={};
+  if(located(a))info.h=[+a.lat.toFixed(5),+a.lng.toFixed(5),a.name];if(located(b))info.c=[+b.lat.toFixed(5),+b.lng.toFixed(5),b.name];
+  // La casa y el colegio van después del "#": esa parte no se envía a ningún servidor.
+  return (IS_APP?WEB_URL:location.origin+location.pathname)+'?seguir='+encodeURIComponent(codeOf(k))+'&n='+encodeURIComponent(first(k.name))+'#i='+encodeURIComponent(JSON.stringify(info))}
+
 const qs=new URLSearchParams(location.search);
-if(qs.get('seguir')){S.role='parent';S.follow={code:qs.get('seguir'),name:qs.get('n')||''};save();history.replaceState(null,'',location.pathname)}
+if(qs.get('seguir')){let info=null;try{const h=new URLSearchParams(location.hash.slice(1)).get('i');if(h)info=JSON.parse(h)}catch(e){}
+  S.role='parent';S.follow={code:qs.get('seguir'),name:qs.get('n')||'',info};save();history.replaceState(null,'',location.pathname)}
 
-/* ---------- Cifrado: el servidor de mensajes solo ve texto ilegible ---------- */
+/* ================= cifrado: el servidor de mensajes solo ve texto ilegible ================= */
 const enc=new TextEncoder();
-async function keysFor(trip){
-  const h=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)));
-  const t=await h('furgon-topic:'+trip),k=await h('furgon-key:'+trip);
-  return{topic:'furgon-'+[...t.slice(0,12)].map(b=>b.toString(16).padStart(2,'0')).join(''),key:await crypto.subtle.importKey('raw',k,'AES-GCM',false,['encrypt','decrypt'])};
-}
-async function seal(K,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},K.key,enc.encode(JSON.stringify(obj))));const all=new Uint8Array(12+ct.length);all.set(iv);all.set(ct,12);let s='';all.forEach(b=>s+=String.fromCharCode(b));return btoa(s)}
-async function unseal(K,b64){const all=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:all.slice(0,12)},K.key,all.slice(12));return JSON.parse(new TextDecoder().decode(pt))}
+const sha=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(s)));
+const hex=(u,n)=>[...u.slice(0,n)].map(b=>b.toString(16).padStart(2,'0')).join('');
+const aes=u=>crypto.subtle.importKey('raw',u,'AES-GCM',false,['encrypt','decrypt']);
+async function tripKeys(trip){return{topic:'furgon3-'+hex(await sha('furgon-topic:'+trip),12),key:await aes(await sha('furgon-key:'+trip))}}
+// Cada niño tiene su propia llave: un apoderado no puede leer los datos de otro niño.
+async function kidKeys(trip,tok){return{id:hex(await sha('furgon-kid-id:'+trip+tok),5),key:await aes(await sha('furgon-kid-key:'+trip+tok))}}
+async function seal(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(obj))));const all=new Uint8Array(12+ct.length);all.set(iv);all.set(ct,12);let s='';all.forEach(b=>s+=String.fromCharCode(b));return btoa(s)}
+async function unseal(key,b64){const all=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:all.slice(0,12)},key,all.slice(12));return JSON.parse(new TextDecoder().decode(pt))}
 
-/* ---------- Direcciones ---------- */
-async function geocode(q){const r=await fetch(`${NOM}/search?format=jsonv2&limit=5&countrycodes=cl&q=${encodeURIComponent(q)}`);if(!r.ok)throw new Error(r.status);return(await r.json()).map(x=>({lat:+x.lat,lng:+x.lon,label:x.display_name}))}
+/* ================= direcciones ================= */
+async function geocode(q){
+  const qq=q+(/santiago|chile|regi[oó]n/i.test(q)?'':', Región Metropolitana, Chile');
+  const r=await fetch(`${NOM}/search?format=jsonv2&limit=5&countrycodes=cl&q=${encodeURIComponent(qq)}`);if(!r.ok)throw new Error(r.status);
+  return(await r.json()).map(x=>({lat:+x.lat,lng:+x.lon,label:x.display_name}))}
+let locating=false;
 async function locateMissing(){
-  for(const k of S.kids.filter(k=>k.lat==null&&!k.failed)){
-    try{let r=await geocode(k.addr+', Región Metropolitana, Chile');let approx=false;
-      if(!r.length){r=await geocode(k.addr.replace(/\s\d+\b/,'')+', Región Metropolitana, Chile');approx=true}
-      if(r.length){k.lat=r[0].lat;k.lng=r[0].lng;k.approx=approx;k.found=r[0].label}else k.failed=true}
-    catch(e){k.failed=true}
-    save();
+  if(locating)return;locating=true;
+  for(const p of S.places.filter(p=>p.lat==null&&!p.failed)){
+    try{let r=await geocode(p.addr),approx=false;
+      if(!r.length){await sleep(1100);r=await geocode(p.addr.replace(/\s\d+(-\d+)?\b/g,''));approx=true}
+      if(r.length){p.lat=r[0].lat;p.lng=r[0].lng;p.approx=approx;p.found=r[0].label}
+      else if(p.fb){p.lat=p.fb[0];p.lng=p.fb[1];p.approx=true}else p.failed=true}
+    catch(e){if(p.fb){p.lat=p.fb[0];p.lng=p.fb[1];p.approx=true}else p.failed=true}
+    save();await sleep(1100);
   }
-  R=null;render();
+  locating=false;R=null;if(S.role==='driver'&&S.tab!=='pagos')renderDriver();
 }
 
-/* ---------- Ruta recomendada (calles reales) ---------- */
+/* ================= ruta recomendada (recoger antes de dejar) ================= */
 let R=null,routing=false;
+function solve(stops,cost,startNode){
+  const n=stops.length;
+  const feasible=o=>{const up=new Set();for(const i of o){const s=stops[i];if(s.type==='pick')up.add(s.k.id);else if(!up.has(s.k.id))return false}return true};
+  const total=o=>{let c=0,prev=startNode;for(const i of o){const p=stops[i].pl;if(prev!=null)c+=cost(prev,p);prev=p}return c};
+  const greedy=f=>{const o=f==null?[]:[f],used=new Set(o),up=new Set(o.map(i=>stops[i].k.id));let prev=f==null?startNode:stops[f].pl;
+    while(o.length<n){let bi=-1,bc=Infinity;for(let i=0;i<n;i++){if(used.has(i))continue;const s=stops[i];if(s.type==='drop'&&!up.has(s.k.id))continue;const c=prev==null?0:cost(prev,s.pl);if(c<bc){bc=c;bi=i}}
+      used.add(bi);o.push(bi);if(stops[bi].type==='pick')up.add(stops[bi].k.id);prev=stops[bi].pl}return o};
+  let best=null,bt=Infinity;
+  const firsts=startNode!=null?[null]:stops.map((s,i)=>s.type==='pick'?i:-1).filter(i=>i>=0);
+  for(const f of firsts){const o=greedy(f),t=total(o);if(t<bt){bt=t;best=o}}
+  // Mejora: prueba mover cada parada a otra posición mientras se acorte el recorrido.
+  for(let pass=0,imp=true;imp&&pass<30;pass++){imp=false;
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(i===j)continue;const o=best.slice(),[x]=o.splice(i,1);o.splice(j,0,x);if(!feasible(o))continue;const t=total(o);if(t<bt-1e-6){bt=t;best=o;imp=true}}}
+  return best.map(i=>stops[i]);
+}
 async function buildRoute(start){
-  const ks=placed();if(!ks.length){R=null;return null}
-  const pts=[...(start?[start]:[]),...ks,DEST],c=pts.map(p=>p.lng.toFixed(6)+','+p.lat.toFixed(6)).join(';'),off=start?1:0;
+  const ks=routable();if(!ks.length){R=null;return null}
   routing=true;
-  try{
-    const tr=await fetch(`${OSRM}/trip/v1/driving/${c}?source=${start?'first':'any'}&destination=last&roundtrip=false&geometries=geojson&overview=full`).then(r=>r.json());
-    if(tr.code!=='Ok')throw new Error(tr.code);
-    const trip=tr.trips[0],order=ks.map((k,i)=>({k,w:tr.waypoints[i+off].waypoint_index})).sort((a,b)=>a.w-b.w).map(x=>x.k);
-    const line=trip.geometry.coordinates.map(([lng,lat])=>({lat,lng})),cum=[0];for(let i=1;i<line.length;i++)cum.push(cum[i-1]+hav(line[i-1],line[i]));
-    const L=cum[cum.length-1],sc=L/(trip.distance||1);let a=0,t=0;const ends=[0],times=[0];trip.legs.forEach(l=>{a+=l.distance*sc;t+=l.duration;ends.push(a);times.push(t)});
-    const at=order.map((k,i)=>ends[start?i+1:i]);
-    R={ok:true,order,line,cum,L,ends,times,at,dist:trip.distance,dur:trip.duration,start:!!start};
-  }catch(e){
-    const order=[],rest=[...ks];let cur=start||rest[0];while(rest.length){let bi=0;rest.forEach((q,i)=>{if(hav(cur,q)<hav(cur,rest[bi]))bi=i});cur=rest.splice(bi,1)[0];order.push(cur)}
-    const line=[...(start?[start]:[]),...order,DEST],cum=[0];for(let i=1;i<line.length;i++)cum.push(cum[i-1]+hav(line[i-1],line[i])*1.3);
-    const L=cum[cum.length-1];R={ok:false,order,line,cum,L,ends:cum,times:cum.map(d=>d/7),at:order.map((k,i)=>cum[start?i+1:i]),dist:L,dur:L/7,start:!!start};
+  const pts=[],idx=new Map(),addP=(key,p)=>{if(!idx.has(key)){idx.set(key,pts.length);pts.push({lat:p.lat,lng:p.lng})}return idx.get(key)};
+  const sNode=start?addP('__start',start):null,stops=[];
+  ks.forEach(k=>{const[a,b]=legs(k);stops.push({k,type:'pick',pid:a,pl:addP(a,place(a))});stops.push({k,type:'drop',pid:b,pl:addP(b,place(b))})});
+  let ok=true,D;
+  try{const c=pts.map(p=>p.lng.toFixed(6)+','+p.lat.toFixed(6)).join(';');const j=await fetch(`${OSRM}/table/v1/driving/${c}?annotations=duration`).then(r=>r.json());if(j.code!=='Ok')throw new Error(j.code);D=j.durations}
+  catch(e){ok=false;D=pts.map(a=>pts.map(b=>hav(a,b)*1.3/7))}
+  const order=solve(stops,(i,j)=>D[i][j]??1e9,sNode);
+  const wps=[],stopWp=[];let last=null;if(start){wps.push(start);last='__start'}
+  order.forEach(s=>{if(s.pid!==last){wps.push(place(s.pid));last=s.pid}stopWp.push(wps.length-1)});
+  let line,ends,times,dist,dur;
+  if(wps.length<2){line=[{lat:wps[0].lat,lng:wps[0].lng}];ends=[0];times=[0];dist=0;dur=0}
+  else{
+    try{if(!ok)throw 0;const c=wps.map(p=>p.lng.toFixed(6)+','+p.lat.toFixed(6)).join(';');
+      const j=await fetch(`${OSRM}/route/v1/driving/${c}?overview=full&geometries=geojson`).then(r=>r.json());if(j.code!=='Ok')throw new Error(j.code);
+      const rt=j.routes[0];line=rt.geometry.coordinates.map(([lng,lat])=>({lat,lng}));
+      const cum=[0];for(let i=1;i<line.length;i++)cum.push(cum[i-1]+hav(line[i-1],line[i]));
+      const sc=cum[cum.length-1]/(rt.distance||1);let a=0,t=0;ends=[0];times=[0];rt.legs.forEach(l=>{a+=l.distance*sc;t+=l.duration;ends.push(a);times.push(t)});dist=rt.distance;dur=rt.duration}
+    catch(e){ok=false;line=wps.map(p=>({lat:p.lat,lng:p.lng}));ends=[0];for(let i=1;i<line.length;i++)ends.push(ends[i-1]+hav(line[i-1],line[i])*1.3);times=ends.map(d=>d/7);dist=ends[ends.length-1];dur=dist/7}
   }
+  const cum=[0];for(let i=1;i<line.length;i++)cum.push(cum[i-1]+hav(line[i-1],line[i]));
+  const L=cum[cum.length-1]||0,scale=ends[ends.length-1]?L/ends[ends.length-1]:1;
+  const endsL=ends.map(e=>e*scale);
+  R={ok,order,line,cum,L,ends:endsL,times,at:stopWp.map(w=>endsL[w]),dist,dur,start:!!start,mode:S.mode};
   routing=false;return R;
 }
-function timeAt(d){const{ends,times}=R;for(let i=1;i<ends.length;i++)if(d<=ends[i])return times[i-1]+(times[i]-times[i-1])*((d-ends[i-1])/((ends[i]-ends[i-1])||1));return times[times.length-1]}
+function timeAt(d){if(!R)return 0;const{ends,times}=R;for(let i=1;i<ends.length;i++)if(d<=ends[i])return times[i-1]+(times[i]-times[i-1])*((d-ends[i-1])/((ends[i]-ends[i-1])||1));return times[times.length-1]||0}
 
-/* ---------- Viaje real (GPS del conductor) ---------- */
-const T={on:false,pos:null,d:0,idx:0,st:{},watch:null,timer:null,K:null,sentAt:0,sendErr:false,wake:null,starting:false};
-const pending=k=>!T.st[k.id];
-const nextIdx=()=>R?R.order.findIndex(pending):-1;
-function progress(){ // avanza sobre la ruta buscando el punto más cercano a la posición GPS
-  if(!R||!T.pos)return;let bi=T.idx,bd=1e12;const lo=Math.max(0,T.idx-20),hi=Math.min(R.line.length,T.idx+300);
-  for(let i=lo;i<hi;i++){const d=hav(R.line[i],T.pos);if(d<bd){bd=d;bi=i}}T.idx=bi;T.d=R.cum[bi];T.off=bd;
-}
-function etaFor(k){const i=R.order.indexOf(k);if(i<0)return null;const target=T.st[k.id]==='up'?R.L:R.at[i];const before=R.order.filter((r,j)=>j<i&&pending(r)).length;return Math.max(0,timeAt(target)-timeAt(T.d))+(T.st[k.id]==='up'?R.order.filter(pending).length:before)*60}
-function payload(){const k={};(R?R.order:[]).forEach(x=>{k[x.tok]={s:T.st[x.id]||'',e:Math.round(etaFor(x)||0)}});
-  return{on:T.on,v:T.pos?[+T.pos.lat.toFixed(6),+T.pos.lng.toFixed(6),Math.round(T.pos.acc||0)]:null,t:Date.now(),d:DEST,k}}
-async function send(){
-  if(!T.K)return;
-  try{const body=await seal(T.K,payload());const r=await fetch(`${NTFY}/${T.K.topic}`,{method:'POST',body});if(!r.ok)throw new Error(r.status);T.sentAt=Date.now();T.sendErr=false}
-  catch(e){T.sendErr=true}
-  liveDriver();
+/* ================= viaje real (GPS del conductor) ================= */
+const T={on:false,pos:null,d:0,idx:0,st:{},watch:null,timer:null,K:null,kk:{},sentAt:0,sentPos:null,sendErr:false,sending:false,dirty:false,wake:null,starting:false,doneAt:0};
+const isDone=s=>{const v=T.st[s.k.id];return s.type==='pick'?!!v:(v==='off'||v==='no')};
+const nextIdx=()=>R?R.order.findIndex(s=>!isDone(s)):-1;
+function progress(){if(!R||!T.pos)return;let bi=T.idx,bd=1e12;const lo=Math.max(0,T.idx-20),hi=Math.min(R.line.length,T.idx+300);
+  for(let i=lo;i<hi;i++){const d=hav(R.line[i],T.pos);if(d<bd){bd=d;bi=i}}T.idx=bi;T.d=R.cum[bi]}
+function etaKid(k){if(!R)return 0;const st=T.st[k.id];if(st==='no'||st==='off')return 0;
+  const i=R.order.findIndex(s=>s.k.id===k.id&&s.type===(st==='up'?'drop':'pick'));if(i<0)return 0;
+  const before=R.order.filter((s,j)=>j<i&&!isDone(s)).length;return Math.max(0,timeAt(R.at[i])-timeAt(T.d))+before*60}
+async function packets(){
+  const t=Date.now(),v=await seal(T.K.key,{on:T.on,t,v:T.on&&T.pos?[+T.pos.lat.toFixed(5),+T.pos.lng.toFixed(5),Math.round(T.pos.acc||0)]:null});
+  const out=[];let cur={t,v,k:{}},len=JSON.stringify(cur).length;
+  for(const k of S.kids){const a=place(k.pick),b=place(k.drop);if(!located(a)||!located(b))continue;
+    const kk=T.kk[k.id+k.tok]||(T.kk[k.id+k.tok]=await kidKeys(S.trip,k.tok)),inR=T.on&&!!R&&R.order.some(s=>s.k.id===k.id);
+    const e={t,s:inR?(T.st[k.id]||''):'',e:inR?Math.round(etaKid(k)):0,in:inR,from:place(legs(k)[0]).name,to:place(legs(k)[1]).name,
+      h:[+a.lat.toFixed(5),+a.lng.toFixed(5),a.name],c:[+b.lat.toFixed(5),+b.lng.toFixed(5),b.name]};
+    const blob=await seal(kk.key,e),add=kk.id.length+blob.length+6;
+    if(len+add>3700&&Object.keys(cur.k).length){out.push(JSON.stringify(cur));cur={t,v,k:{}};len=JSON.stringify(cur).length}
+    cur.k[kk.id]=blob;len+=add}
+  out.push(JSON.stringify(cur));return out}
+async function send(force){
+  if(!T.K||T.sending)return;
+  const now=Date.now(),moved=T.pos&&(!T.sentPos||hav(T.pos,T.sentPos)>25);
+  if(!force&&!T.dirty&&!(moved&&now-T.sentAt>=SEND_MIN)&&now-T.sentAt<SEND_MAX)return;
+  T.sending=true;T.dirty=false;
+  try{for(const m of await packets()){const r=await fetch(`${NTFY}/${T.K.topic}`,{method:'POST',body:m});if(!r.ok)throw new Error(r.status)}
+    T.sentAt=Date.now();T.sentPos=T.pos;T.sendErr=false}
+  catch(e){T.sendErr=true;T.dirty=true}
+  T.sending=false;liveDriver();
 }
 async function wakeOn(on){window.Android?.keepAwake?.(on);try{if(on&&navigator.wakeLock)T.wake=await navigator.wakeLock.request('screen');else if(!on&&T.wake){await T.wake.release();T.wake=null}}catch(e){}}
 function startTrip(){
-  if(!placed().length)return toast('Agrega al menos un niño con dirección');
+  if(!routable().length)return toast('Agrega al menos un niño con dirección de recogida y de bajada');
   if(!navigator.geolocation)return toast('Este teléfono no tiene GPS disponible');
   T.starting=true;renderDriver();toast('Buscando tu ubicación…');
   T.watch=navigator.geolocation.watchPosition(async p=>{
-    T.pos={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};T.gpsErr=false;
-    if(T.starting){T.starting=false;T.K=T.K||await keysFor(S.trip);await buildRoute(T.pos);Object.assign(T,{on:true,st:{},idx:0,d:0});
-      T.timer=setInterval(send,SEND_EVERY);wakeOn(true);send();renderDriver();toast('Viaje iniciado. Tu ubicación se comparte en vivo.');return}
-    if(!T.on)return;progress();
-    if(nextIdx()<0&&hav(T.pos,DEST)<120){stopTrip(true);return}
-    liveDriver();
-  },e=>{if(e.code===1){const was=T.on||T.starting;stopTrip(false,true);if(was)toast('Sin permiso de ubicación: actívalo en los ajustes del teléfono.')}else{T.gpsErr=true;toast('Señal GPS débil: seguimos intentando.')}},{enableHighAccuracy:true,maximumAge:2000});
+    T.pos={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy};
+    if(T.starting){T.starting=false;T.K=T.K||await tripKeys(S.trip);await buildRoute(T.pos);Object.assign(T,{on:true,st:{},idx:0,d:0,doneAt:0});
+      T.timer=setInterval(tick,2000);wakeOn(true);send(true);renderDriver();toast('Viaje iniciado. Tu ubicación se comparte en vivo.');return}
+    if(!T.on)return;progress();liveDriver();
+  },e=>{if(e.code===1){const was=T.on||T.starting;stopTrip(false,true);if(was)toast('Sin permiso de ubicación: actívalo en los ajustes del teléfono.')}else toast('Señal GPS débil: seguimos intentando.')},{enableHighAccuracy:true,maximumAge:2000});
 }
-function stopTrip(arrived,silent){
+function tick(){if(!T.on)return;if(T.doneAt&&Date.now()-T.doneAt>120000){stopTrip(true);return}send();liveDriver()}
+async function stopTrip(done,silent){
   if(T.watch!=null)navigator.geolocation.clearWatch(T.watch);clearInterval(T.timer);T.watch=null;T.starting=false;
-  const was=T.on;T.on=false;wakeOn(false);if(was)send();
-  R=null;renderDriver();if(!silent)toast(arrived?'Llegaste a '+DEST.name+'. Se dejó de compartir la ubicación.':'Viaje detenido. Tu ubicación ya no se comparte.');
+  const was=T.on;T.on=false;wakeOn(false);if(was){T.sending=false;send(true)}
+  R=null;if(S.role==='driver')renderDriver();
+  if(!silent)toast(done?'Recorrido completo. Se dejó de compartir tu ubicación.':'Viaje detenido. Tu ubicación ya no se comparte.');
 }
-function mark(id,v){if(!T.on)return;const k=S.kids.find(x=>x.id===id);if(T.st[id]===v)delete T.st[id];else T.st[id]=v;toast(T.st[id]?first(k)+(v==='up'?' subió al furgón':' marcado como ausente'):'Marca quitada: '+first(k));send();liveDriver()}
+function mark(id,v){if(!T.on)return;const k=kidById(id);if(T.st[id]===v)delete T.st[id];else T.st[id]=v;
+  const msg={up:' subió al furgón',no:' marcado como ausente',off:' bajó del furgón'};
+  toast(T.st[id]?first(k.name)+msg[v]:'Marca quitada: '+first(k.name));
+  T.doneAt=nextIdx()<0?Date.now():0;T.dirty=true;send();liveDriver()}
 
-/* ---------- Mapa ---------- */
+/* ================= mapa ================= */
 let M=null,useCarto=false,pickFor=null;
 function addTiles(map){
   const osm=['https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}];
@@ -879,142 +1005,484 @@ function addTiles(map){
   const layer=L.tileLayer(...(useCarto?carto:osm)).addTo(map);let bad=0;
   if(!useCarto)layer.on('tileerror',()=>{if(++bad===3){useCarto=true;map.removeLayer(layer);L.tileLayer(...carto).addTo(map)}});
 }
-const dIcon=(cls,html,s)=>L.divIcon({className:'',html:`<div class="${cls}">${html}</div>`,iconSize:[s,s],iconAnchor:[s/2,s/2]});
+const dIcon=(cls,html)=>L.divIcon({className:'',html:`<div class="${cls}">${html}</div>`,iconSize:null,iconAnchor:[15,15]});
 const VAN='<svg class="van" width="46" height="30" viewBox="0 0 46 30"><rect x="2" y="3" width="42" height="20" rx="5" fill="#ffc61a" stroke="#151515" stroke-width="2.5"/><rect x="28" y="7" width="11" height="7" rx="1.5" fill="#151515"/><rect x="8" y="7" width="16" height="7" rx="1.5" fill="#151515"/><circle cx="12" cy="24" r="4" fill="#151515"/><circle cx="34" cy="24" r="4" fill="#151515"/></svg>';
+const HOUSE='<svg class="pmark" width="34" height="34" viewBox="0 0 34 34"><path d="M17 3 3 15h4v15h20V15h4z" fill="#fff" stroke="#151515" stroke-width="2.5" stroke-linejoin="round"/><rect x="14" y="20" width="6" height="10" fill="#151515"/></svg>';
+const SCHOOL='<svg class="pmark" width="34" height="34" viewBox="0 0 34 34"><rect x="4" y="12" width="26" height="19" rx="2" fill="#c8102e" stroke="#fff" stroke-width="2"/><path d="M17 3v9" stroke="#151515" stroke-width="2.5"/><path d="M17 3h9l-3 3 3 3h-9z" fill="#ffc61a" stroke="#151515" stroke-width="1.5"/><rect x="14" y="22" width="6" height="9" fill="#fff"/></svg>';
 function mkMap(el){if(M){try{M.map.off();M.map.remove()}catch(e){}M=null}
-  const map=L.map(el,{zoomControl:true});addTiles(map);M={map,stops:{},van:null,acc:null,follow:true};
-  map.on('dragstart',()=>{M.follow=false});
-  L.marker([DEST.lat,DEST.lng],{icon:dIcon('dst','M',34),zIndexOffset:500}).addTo(map).bindTooltip(DEST.name,{permanent:true,direction:'right',offset:[18,0],className:'lbl'});
-  map.setView([DEST.lat,DEST.lng],13,{animate:false});return M}
-function vanMarker(){M.van=L.marker([0,0],{icon:L.divIcon({className:'',html:VAN,iconSize:[46,30],iconAnchor:[23,15]}),zIndexOffset:1000});M.acc=L.circle([0,0],{radius:10,color:'#ffc61a',weight:1,fillOpacity:.15})}
-function placeVan(p){if(!M.van)vanMarker();M.van.setLatLng([p.lat,p.lng]);M.acc.setLatLng([p.lat,p.lng]).setRadius(Math.min(p.acc||0,300));if(!M.map.hasLayer(M.van)){M.van.addTo(M.map);M.acc.addTo(M.map)}if(M.follow)M.map.panTo([p.lat,p.lng],{animate:true})}
+  const map=L.map(el,{zoomControl:true});addTiles(map);M={map,marks:{},van:null,acc:null,follow:true,fitted:false};
+  map.on('dragstart',()=>{M.follow=false});map.setView([-33.47,-70.70],11,{animate:false});return M}
+function placeVan(p){if(!M)return;if(!M.van){M.van=L.marker([0,0],{icon:L.divIcon({className:'',html:VAN,iconSize:[46,30],iconAnchor:[23,15]}),zIndexOffset:1000});M.acc=L.circle([0,0],{radius:10,color:'#ffc61a',weight:1,fillOpacity:.15})}
+  M.van.setLatLng([p.lat,p.lng]);M.acc.setLatLng([p.lat,p.lng]).setRadius(Math.min(p.acc||0,300));if(!M.map.hasLayer(M.van)){M.van.addTo(M.map);M.acc.addTo(M.map)}if(M.follow)M.map.panTo([p.lat,p.lng],{animate:true})}
 function hideVan(){if(M?.van&&M.map.hasLayer(M.van)){M.van.remove();M.acc.remove()}}
+function fit(b){if(!M||!b.length)return;if(b.length===1)M.map.setView(b[0],15,{animate:false});else M.map.fitBounds(b,{padding:[40,40],maxZoom:16,animate:false})}
 function drawDriverMap(){
-  mkMap($('#map'));const ks=placed(),b=[[DEST.lat,DEST.lng]];
-  if(R){L.polyline(R.line.map(p=>[p.lat,p.lng]),{color:'#151515',weight:6,opacity:.45,dashArray:R.ok?null:'4 10'}).addTo(M.map);R.line.forEach(p=>b.push([p.lat,p.lng]))}
-  (R?R.order:ks).forEach((k,i)=>{M.stops[k.id]=L.marker([k.lat,k.lng],{icon:dIcon('stop',R?i+1:'',30)}).addTo(M.map).bindTooltip(esc(first(k)),{permanent:true,direction:'top',offset:[0,-14],className:'lbl'});b.push([k.lat,k.lng])});
-  if(T.pos){b.push([T.pos.lat,T.pos.lng]);placeVan(T.pos)}
-  M.map.fitBounds(b,{padding:[40,40],maxZoom:16,animate:false});M.follow=!T.on?false:true;
-  M.map.on('click',e=>{if(!pickFor)return;const k=S.kids.find(x=>x.id===pickFor.id);
-    if(k){k.lat=e.latlng.lat;k.lng=e.latlng.lng;k.approx=false;k.failed=false;save();toast('Ubicación de '+first(k)+' guardada')}
-    else{pickFor.lat=e.latlng.lat;pickFor.lng=e.latlng.lng;addKid(pickFor)}
-    pickFor=null;R=null;renderDriver()});
+  const el=$('#map');if(!el)return;mkMap(el);const b=[];
+  if(S.tab==='viaje'){
+    if(R){L.polyline(R.line.map(p=>[p.lat,p.lng]),{color:'#151515',weight:6,opacity:.45,dashArray:R.ok?null:'4 10'}).addTo(M.map);R.line.forEach(p=>b.push([p.lat,p.lng]))
+      const by={};R.order.forEach((s,i)=>{(by[s.pid]=by[s.pid]||[]).push({s,i})});
+      Object.entries(by).forEach(([pid,arr])=>{const p=place(pid);M.marks[pid]={m:L.marker([p.lat,p.lng],{icon:dIcon('stop '+(arr[0].s.type==='drop'?'drop':''),arr.map(x=>x.i+1).join('·'))}).addTo(M.map).bindTooltip(esc(p.name),{direction:'top',offset:[0,-14],className:'lbl'}),arr};b.push([p.lat,p.lng])});
+    }else routable().forEach(k=>legs(k).forEach((pid,j)=>{const p=place(pid);if(M.marks[pid])return;M.marks[pid]={m:L.marker([p.lat,p.lng],{icon:dIcon('stop '+(j?'drop':''),'')}).addTo(M.map).bindTooltip(esc(p.name),{direction:'top',offset:[0,-14],className:'lbl'}),arr:[]};b.push([p.lat,p.lng])}));
+    if(T.pos){b.push([T.pos.lat,T.pos.lng]);placeVan(T.pos)}
+    fit(b);M.follow=T.on;liveMarks();
+  }else{
+    S.places.filter(located).forEach(p=>{L.marker([p.lat,p.lng],{icon:dIcon('stop',esc(first(p.name).slice(0,1).toUpperCase()))}).addTo(M.map).bindTooltip(esc(p.name),{permanent:true,direction:'right',offset:[16,0],className:'lbl'});b.push([p.lat,p.lng])});
+    fit(b);M.follow=false;
+  }
+  M.map.on('click',e=>{if(!pickFor)return;const p=place(pickFor);if(p){p.lat=e.latlng.lat;p.lng=e.latlng.lng;p.approx=false;p.failed=false;save();toast('Ubicación de “'+p.name+'” guardada')}pickFor=null;R=null;renderDriver()});
 }
+function liveMarks(){if(!M)return;Object.values(M.marks).forEach(({m,arr})=>{const el=m.getElement()?.firstChild;if(el&&arr.length)el.classList.toggle('done',T.on&&arr.every(x=>isDone(x.s)))})}
 
-/* ---------- Vistas ---------- */
-let draftRes=[];
+/* ================= vistas del conductor ================= */
 function startView(){
   return `<div class="start"><h2>¿Quién usa este teléfono?</h2>
-  <p class="note">El conductor comparte su ubicación real mientras hace el recorrido. El apoderado la ve en vivo desde su propio teléfono con el código o el link que le envía el conductor.</p>
+  <p class="note">El conductor comparte su ubicación real solo mientras el viaje está iniciado. Cada apoderado ve únicamente su casa, el colegio y el furgón, con el código o link de su hijo.</p>
   <div class="roles">
-  <form class="card" id="f-driver"><h3 style="margin:0">Soy el conductor</h3><p>Niños, ruta recomendada y viaje con ubicación en vivo.</p><button>Entrar como conductor</button></form>
+  <form class="card" id="f-driver"><h3 style="margin:0">Soy el conductor</h3><p>Ruta, niños, apoderados y pagos.</p><button>Entrar como conductor</button></form>
   <form class="card" id="f-parent"><h3 style="margin:0">Soy apoderado</h3><p>Ver dónde va el furgón y cuándo llega.</p>
-  <label for="code">Código que te dio el conductor</label><input id="code" required placeholder="Ej: ABCD-EFGH-JKLM-PQ2R" autocapitalize="characters" autocomplete="off">
+  <label for="code">Código que te dio el conductor</label><input id="code" required placeholder="Ej: ABCD-EFGH-JKLM-NPQR-STUV" autocapitalize="characters" autocomplete="off">
   <button>Seguir al furgón</button></form></div></div>`;
 }
+function stopRow(s){
+  return s.type==='pick'?`<div class="srow"><span>Recoger a <b>${esc(s.k.name)}</b></span><span class="mk2"><button class="go sm" data-mark="${s.k.id}|up">Recogido</button><button class="ghost sm" data-mark="${s.k.id}|no">No está</button></span></div>`
+    :`<div class="srow"><span>Dejar a <b>${esc(s.k.name)}</b></span><span class="mk2"><button class="go sm" data-mark="${s.k.id}|off">Bajó</button></span></div>`}
 function tripBlock(){
   if(T.starting)return `<p class="status">Buscando tu ubicación…</p><p class="note">Acepta el permiso de ubicación si el teléfono lo pide.</p>`;
   if(!T.on)return `<p class="status">Sin viaje en curso</p><p class="live"><i></i>Ubicación privada</p>`;
-  const i=nextIdx(),k=i>=0?R.order[i]:null,left=Math.max(0,R.L-T.d)/R.L*R.dist,here=k&&T.pos&&hav(k,T.pos)<80;
+  const i=nextIdx(),left=R.L?Math.max(0,R.L-T.d)/R.L*R.dist:0,pend=R.order.filter(s=>!isDone(s)).length;let act;
+  if(i<0)act=`<div class="act here"><p><b>Recorrido completo.</b> Todos los niños están marcados.</p><p class="note" style="margin:0">Tu ubicación se deja de compartir sola en 2 minutos, o toca “Detener viaje”.</p></div>`;
+  else{const s0=R.order[i],grp=[];for(let j=i;j<R.order.length&&R.order[j].pid===s0.pid;j++)if(!isDone(R.order[j]))grp.push(R.order[j]);
+    const pl=place(s0.pid),here=T.pos&&hav(pl,T.pos)<100;
+    act=`<div class="act ${here?'here':''}"><p>${here?'Llegaste a':'Próxima parada:'} <b>${esc(pl.name)}</b></p>${grp.map(stopRow).join('')}</div>`}
   return `<p class="status" style="color:var(--red)">En viaje</p>
-  <p class="live on"><i></i><span id="sent">${T.sendErr?'<span class="warn">Sin conexión: reintentando</span>':T.sentAt?'Ubicación compartida '+agoTxt(Date.now()-T.sentAt):'Conectando…'}</span></p>
-  <p class="note" id="left">Quedan ${kmTxt(left)} · llegada en unos ${minTxt(Math.max(0,R.dur-timeAt(T.d))+R.order.filter(pending).length*60)}${T.pos?` · GPS ±${Math.round(T.pos.acc)} m`:''}</p>
-  ${k?`<div class="act ${here?'here':''}"><p>${here?'Llegaste a la casa de':'Próxima parada:'} <b>${esc(k.name)}</b><br><small>${esc(k.addr)}</small></p><div class="two"><button class="go" data-mark="${k.id}|up">Recogido</button><button class="ghost" data-mark="${k.id}|no">No está</button></div></div>`:`<div class="act"><p>Todos marcados. Rumbo a ${DEST.name}.</p></div>`}`;
+  <p class="live on"><i></i><span id="sent">${sentTxt()}</span></p>
+  <p class="note" id="left">${leftTxt(left,pend)}</p>${act}`;
 }
-function driverView(){
-  const ks=S.kids;
-  return `<div class="grid"><div class="map" id="map"></div><div>
-  <section class="card"><h2>Viaje</h2><div id="trip">${tripBlock()}</div>
-  <button class="big ${T.on||T.starting?'stopb':'go'}" id="tripbtn">${T.on||T.starting?'Detener viaje':'Iniciar viaje'}</button>
-  <p class="note">La ruta empieza donde estás, pasa por cada niño en el mejor orden y termina en ${DEST.name}. Tu ubicación solo se comparte entre Iniciar y Detener.</p>
-  <h3>Ruta recomendada</h3><div id="route">${routeBlock()}</div></section>
-  <section class="card" style="margin-top:16px"><h2>Niños</h2>
-  ${ks.map(k=>`<div class="kid"><div><b>${esc(k.name)}</b><div class="note" style="margin:0">${esc(k.addr)}</div>${k.lat==null?(k.failed?'<div class="warn">No encontré la dirección: toca “Ubicar en el mapa”.</div>':'<div class="note">Buscando dirección…</div>'):k.approx?'<div class="warn">Ubicación aproximada: revisa en el mapa.</div>':''}</div>
-  <div class="btns"><button class="sm" data-share="${k.id}">Compartir con apoderado</button><button class="ghost sm" data-pick="${k.id}">${pickFor&&pickFor.id===k.id?'Toca el mapa…':'Ubicar en el mapa'}</button>${T.on?'':`<button class="ghost sm" data-del="${k.id}">Quitar</button>`}</div></div>`).join('')||'<p class="note">No hay niños. Agrega el primero.</p>'}
-  ${T.on?'<p class="note">Para agregar o quitar niños, detén el viaje.</p>':`<form id="f-kid"><h3>Agregar niño</h3>
-  <label for="k-name">Nombre</label><input id="k-name" required autocomplete="off">
-  <label for="k-addr">Dirección</label><div class="srch"><input id="k-addr" required placeholder="Calle y número, comuna" autocomplete="off"><button>Buscar</button></div>
-  <ul class="res" id="res">${draftRes.map((r,i)=>`<li><button type="button" data-res="${i}">${esc(r.label)}</button></li>`).join('')}</ul>
-  ${draftRes.length?'':'<p class="note">Elige la dirección correcta en la lista. Si no aparece, búscala con la comuna o ubícala tocando el mapa.</p>'}</form>`}
-  </section></div></div>`;
-}
+const sentTxt=()=>T.sendErr?'<span class="warn">Sin conexión: reintentando</span>':T.sentAt?'Ubicación compartida '+agoTxt(Date.now()-T.sentAt):'Conectando…';
+const leftTxt=(left,pend)=>`Quedan ${kmTxt(left)} · termina en unos ${minTxt(Math.max(0,R.dur-timeAt(T.d))+pend*60)}${T.pos?` · GPS ±${Math.round(T.pos.acc)} m`:''}`;
 function routeBlock(){
-  if(!placed().length)return '<p class="note">Agrega niños para ver la ruta.</p>';
-  if(!R)return `<p class="note">${routing?'Calculando…':'Calculando la ruta…'}</p>`;
+  const ks=routable(),miss=S.kids.filter(k=>!ks.includes(k));
+  const warn=miss.length?`<p class="warn">Sin ruta (falta ubicar una dirección): ${miss.map(k=>esc(k.name)).join(', ')}. Revísalo en Niños › Lugares.</p>`:'';
+  if(!ks.length)return '<p class="note">Agrega niños con dirección de recogida y de bajada para ver la ruta.</p>'+warn;
+  if(!R)return '<p class="note">Calculando la ruta…</p>'+warn;
+  const cls=s=>{const v=T.st[s.k.id];return !T.on||!isDone(s)?'':v==='no'?'no':'up'};
+  const mk=s=>!T.on?'<span></span>':s.type==='pick'?`<span class="mk"><button class="ghost sm" data-mark="${s.k.id}|up" aria-label="Recogido">✓</button><button class="ghost sm" data-mark="${s.k.id}|no" aria-label="No está">✕</button></span>`:`<span class="mk"><button class="ghost sm" data-mark="${s.k.id}|off" aria-label="Bajó">✓</button></span>`;
   return `<p style="margin:4px 0 0"><b>${kmTxt(R.dist)}</b> · unos ${minTxt(R.dur)} manejando${R.start?' desde tu ubicación':''}</p>
-  ${R.ok?'':'<p class="warn">Sin conexión con el servicio de rutas: orden aproximado en línea recta.</p>'}
-  <ol class="list" id="olist">${R.order.map((k,i)=>`<li data-k="${k.id}" class="${T.st[k.id]||''}"><span class="n">${i+1}</span><span><b>${esc(k.name)}</b><small>${esc(k.addr)}</small></span>${T.on?`<span class="mk"><button class="ghost sm" data-mark="${k.id}|up" aria-label="Recogido">✓</button><button class="ghost sm" data-mark="${k.id}|no" aria-label="No está">✕</button></span>`:'<span></span>'}</li>`).join('')}
-  <li><span class="n" style="background:#c8102e;border-color:#c8102e;color:#fff">M</span><span><b>${DEST.name}</b><small>Destino</small></span><span></span></li></ol>`;
+  ${R.ok?'':'<p class="warn">Sin conexión con el servicio de rutas: orden aproximado en línea recta.</p>'}${warn}
+  <ol class="list" id="olist">${R.order.map((s,i)=>`<li data-s="${i}" class="${cls(s)}"><span class="n ${s.type}">${i+1}</span><span><b>${s.type==='pick'?'Recoger':'Dejar'} a ${esc(s.k.name)}</b><small>${esc(place(s.pid).name)}</small></span>${mk(s)}</li>`).join('')}</ol>`;
+}
+function viajeView(){
+  return `<div class="grid"><div class="map" id="map"></div><div class="col">
+  <section class="card"><h2>Viaje</h2>
+  <div class="seg"><button data-mode="ida" class="${S.mode==='ida'?'on':''}" ${T.on||T.starting?'disabled':''}>Ida<br><small>recogida → bajada</small></button><button data-mode="vuelta" class="${S.mode==='vuelta'?'on':''}" ${T.on||T.starting?'disabled':''}>Vuelta<br><small>bajada → recogida</small></button></div>
+  <div id="trip">${tripBlock()}</div>
+  <button class="big ${T.on||T.starting?'stopb':'go'}" id="tripbtn">${T.on||T.starting?'Detener viaje':'Iniciar viaje'}</button>
+  <p class="note">La ruta parte donde estás y pasa por cada punto en el mejor orden, recogiendo a cada niño antes de dejarlo. Tu ubicación solo se comparte entre Iniciar y Detener.</p>
+  <h3>Ruta recomendada</h3><div id="route">${routeBlock()}</div></section></div></div>`;
+}
+function placeUse(p){return S.kids.filter(k=>k.pick===p.id||k.drop===p.id)}
+function ninosView(){
+  const pw=p=>p.lat==null?(p.failed?'<div class="warn">No encontré la dirección: toca “Ubicar en el mapa”.</div>':'<div class="note">Buscando dirección…</div>'):p.approx?'<div class="warn">Ubicación aproximada: revísala en el mapa.</div>':'';
+  return `<div class="grid"><div class="map" id="map"></div><div class="col">
+  <section class="card"><div class="row"><h2>Niños</h2><button class="sm" id="addkid" ${T.on?'disabled':''}>+ Agregar niño</button></div>
+  ${S.kids.map(k=>{const g=guard(k.gid),a=place(k.pick),b=place(k.drop);return `<div class="item"><div><b>${esc(k.name)}</b>
+    <div class="note">Apoderado: ${esc(g?.name||'—')}</div><div class="note">Recogida: ${esc(a?.name||'—')} · Bajada: ${esc(b?.name||'—')}</div></div>
+    <div class="btns"><button class="sm" data-share="${k.id}">Compartir con apoderado</button><button class="ghost sm" data-editkid="${k.id}" ${T.on?'disabled':''}>Editar</button><button class="ghost sm" data-delkid="${k.id}" ${T.on?'disabled':''}>Quitar</button></div></div>`}).join('')||'<p class="note">No hay niños. Agrega el primero.</p>'}
+  ${T.on?'<p class="note">Para cambiar niños o direcciones, detén el viaje.</p>':''}</section>
+  <section class="card"><h2>Apoderados</h2>
+  ${S.guards.map(g=>`<div class="item"><div><b>${esc(g.name)}</b><div class="note">${g.phone?esc(g.phone)+' · ':''}${famKids(g).map(k=>esc(first(k.name))).join(', ')||'sin niños'}</div></div>
+    <div class="btns"><button class="ghost sm" data-editg="${g.id}">Editar</button>${famKids(g).length?'':`<button class="ghost sm" data-delg="${g.id}">Quitar</button>`}</div></div>`).join('')||'<p class="note">Se crean al agregar un niño.</p>'}</section>
+  <section class="card"><div class="row"><h2>Lugares</h2><button class="sm ghost" id="addplace" ${T.on?'disabled':''}>+ Agregar lugar</button></div>
+  <p class="note">Casas, colegios y otros puntos de recogida o bajada. Un mismo colegio sirve para varios niños.</p>
+  ${S.places.map(p=>`<div class="item"><div><b>${esc(p.name)}</b><div class="note">${esc(p.addr)}</div>${pw(p)}<div class="note">${placeUse(p).length?'Usado por: '+placeUse(p).map(k=>esc(first(k.name))).join(', '):'Sin uso'}</div></div>
+    <div class="btns"><button class="ghost sm" data-pick="${p.id}" ${T.on?'disabled':''}>${pickFor===p.id?'Toca el mapa…':'Ubicar en el mapa'}</button><button class="ghost sm" data-editplace="${p.id}" ${T.on?'disabled':''}>Editar</button>${placeUse(p).length||T.on?'':`<button class="ghost sm" data-delplace="${p.id}">Quitar</button>`}</div></div>`).join('')}</section>
+  </div></div>`;
 }
 function liveDriver(){
-  if(S.role!=='driver'||!M)return;
-  if(T.on&&T.pos){placeVan(T.pos);const t=$('#trip');if(t){const k=nextIdx(),key=k+'|'+JSON.stringify(T.st)+'|'+(R.order[k]&&hav(R.order[k],T.pos)<80);if(t.dataset.key!==key){t.dataset.key=key;t.innerHTML=tripBlock()}else{
-      $('#sent').innerHTML=T.sendErr?'<span class="warn">Sin conexión: reintentando</span>':T.sentAt?'Ubicación compartida '+agoTxt(Date.now()-T.sentAt):'Conectando…';
-      $('#left').textContent=`Quedan ${kmTxt(Math.max(0,R.L-T.d)/R.L*R.dist)} · llegada en unos ${minTxt(Math.max(0,R.dur-timeAt(T.d))+R.order.filter(pending).length*60)} · GPS ±${Math.round(T.pos.acc)} m`}}}
-  document.querySelectorAll('#olist li[data-k]').forEach(li=>{li.className=T.st[li.dataset.k]||''});
-  R&&R.order.forEach(k=>{const el=M.stops[k.id]?.getElement()?.firstChild;if(el){el.classList.toggle('up',T.st[k.id]==='up');el.classList.toggle('no',T.st[k.id]==='no')}});
+  if(S.role!=='driver')return;
+  if(S.tab==='viaje'){
+    if(T.on&&T.pos){placeVan(T.pos);const t=$('#trip');
+      if(t){const i=nextIdx(),pl=i>=0?place(R.order[i].pid):null,key=i+'|'+JSON.stringify(T.st)+'|'+(pl&&hav(pl,T.pos)<100);
+        if(t.dataset.key!==key){t.dataset.key=key;t.innerHTML=tripBlock()}
+        else{const s=$('#sent');if(s)s.innerHTML=sentTxt();const l=$('#left');if(l)l.textContent=leftTxt(R.L?Math.max(0,R.L-T.d)/R.L*R.dist:0,R.order.filter(s=>!isDone(s)).length)}}}
+    document.querySelectorAll('#olist li[data-s]').forEach(li=>{const s=R?.order[+li.dataset.s];if(!s)return;const v=T.st[s.k.id];li.className=!T.on||!isDone(s)?'':v==='no'?'no':'up'});
+    liveMarks();
+  }
+}
+function renderTabs(){
+  const nav=$('#tabs');nav.hidden=S.role!=='driver';if(nav.hidden)return;
+  nav.innerHTML=[['viaje','Viaje'],['ninos','Niños y lugares'],['pagos','Pagos 🔒']].map(([id,t])=>`<button data-tab="${id}" class="${S.tab===id?'on':''}">${t}</button>`).join('');
 }
 function renderDriver(){
-  $('#main').innerHTML=driverView();drawDriverMap();
-  if(!R&&!routing&&placed().length)buildRoute(T.on?T.pos:null).then(()=>{if(S.role==='driver')renderDriver()});
+  renderTabs();
+  if(S.tab==='pagos'){if(M){try{M.map.remove()}catch(e){}M=null}$('#main').innerHTML=pagosView();return}
+  $('#main').innerHTML=S.tab==='ninos'?ninosView():viajeView();drawDriverMap();
+  if(S.tab==='viaje'&&!R&&!routing&&routable().length)buildRoute(T.on?T.pos:null).then(()=>{if(S.role==='driver'&&S.tab==='viaje')renderDriver()});
 }
 
-/* ---------- Apoderado ---------- */
-const P={K:null,es:null,data:null,rx:0,tok:'',timer:null,last:{}};
+/* ================= formularios (ventanas) ================= */
+const dlg=$('#dlg');let dlgSubmit=null;
+function openDlg(html,onSubmit){dlg.innerHTML=`<form id="dlgf" novalidate>${html}</form>`;dlgSubmit=onSubmit;if(!dlg.open)dlg.showModal()}
+function closeDlg(){if(dlg.open)dlg.close();dlgSubmit=null;KD=null;PD=null}
+const dBtns=(ok)=>`<div class="dbtn"><button type="button" class="ghost" data-close>Cancelar</button><button>${ok||'Guardar'}</button></div>`;
+const fv=(f,id)=>f.querySelector('#'+id)?.value.trim()??'';
+
+/* Buscador de dirección reutilizable dentro de las ventanas */
+const NP={};
+function npBlock(w,ph){const n=NP[w]||(NP[w]={name:'',q:'',res:[],msg:''});
+  return `<div class="sub"><label>Nombre del lugar</label><input data-np="${w}|name" value="${esc(n.name)}" placeholder="${esc(ph)}" autocomplete="off">
+  <label>Dirección</label><div class="srch"><input data-np="${w}|q" value="${esc(n.q)}" placeholder="Calle y número, comuna" autocomplete="off"><button type="button" class="sm" data-npsearch="${w}">${n.busy?'Buscando…':'Buscar'}</button></div>
+  ${n.res.length?`<p class="note">Elige la dirección correcta:</p><ul class="res">${n.res.map((r,i)=>`<li><button type="button" data-npres="${w}|${i}">${esc(r.label)}</button></li>`).join('')}</ul>`:''}
+  ${n.msg?`<p class="note">${n.msg}</p>`:''}</div>`}
+function npMake(w,r){const n=NP[w];const name=n.name.trim()||n.q.split(',')[0].trim()||'Lugar';
+  return{id:uid(),name,addr:n.q.trim()||r?.label||'',lat:r?r.lat:null,lng:r?r.lng:null,found:r?.label,failed:!r}}
+
+/* --- niño --- */
+let KD=null;
+function kidDlg(id){const k=id?kidById(id):null;delete NP.pick;delete NP.drop;
+  KD={id,name:k?.name||'',gid:k?.gid||(S.guards[0]?.id||'__new'),gname:'',gphone:'',pick:k?.pick||'',drop:k?.drop||''};renderKidDlg()}
+function renderKidDlg(){
+  const sel=w=>{const v=KD[w];return `<label>${w==='pick'?'Dirección de recogida':'Dirección de bajada'}</label>
+    <select data-kd="${w}"><option value="">Elegir…</option>${S.places.map(p=>`<option value="${p.id}" ${p.id===v?'selected':''}>${esc(p.name)}</option>`).join('')}<option value="__new" ${v==='__new'?'selected':''}>＋ Nueva dirección…</option></select>
+    ${v==='__new'?npBlock(w,w==='pick'?'Ej: Casa de '+(first(KD.name)||'Jhon'):'Ej: Colegio San José'):''}`};
+  openDlg(`<h2>${KD.id?'Editar niño':'Agregar niño'}</h2>
+  <label for="kd-name">Nombre del niño</label><input id="kd-name" data-kdf="name" value="${esc(KD.name)}" autocomplete="off">
+  <label>Apoderado</label><select data-kd="gid">${S.guards.map(g=>`<option value="${g.id}" ${g.id===KD.gid?'selected':''}>${esc(g.name)}</option>`).join('')}<option value="__new" ${KD.gid==='__new'?'selected':''}>＋ Nuevo apoderado…</option></select>
+  ${KD.gid==='__new'?`<div class="sub"><label>Nombre del apoderado</label><input data-kdf="gname" value="${esc(KD.gname)}" autocomplete="off"><label>Teléfono (opcional)</label><input data-kdf="gphone" value="${esc(KD.gphone)}" inputmode="tel" autocomplete="off"></div>`:''}
+  ${sel('pick')}${sel('drop')}
+  <p class="note">En la <b>vuelta</b> se invierte: se recoge en la dirección de bajada y se deja en la de recogida.${KD.id?'':' El precio se define en Pagos.'}</p>${dBtns()}`,saveKid);
+}
+function saveKid(){
+  if(!KD.name.trim()){toast('Escribe el nombre del niño');return false}
+  if(KD.gid==='__new'&&!KD.gname.trim()){toast('Escribe el nombre del apoderado');return false}
+  for(const w of['pick','drop'])if(!KD[w]||KD[w]==='__new'){toast(`Elige la dirección de ${w==='pick'?'recogida':'bajada'} (busca y toca un resultado)`);return false}
+  if(KD.pick===KD.drop){toast('La recogida y la bajada deben ser lugares distintos');return false}
+  let gid=KD.gid;if(gid==='__new'){const g={id:uid(),name:KD.gname.trim(),phone:KD.gphone.trim(),alias:[],billFrom:null};S.guards.push(g);gid=g.id}
+  const k=KD.id?kidById(KD.id):null;
+  if(k)Object.assign(k,{name:KD.name.trim(),gid,pick:KD.pick,drop:KD.drop});
+  else S.kids.push({id:uid(),name:KD.name.trim(),gid,pick:KD.pick,drop:KD.drop,price:+S.cfg.base||0,tok:rnd(8)});
+  R=null;save();toast(k?'Cambios guardados':first(KD.name)+' agregado');renderDriver();locateMissing();
+}
+/* --- apoderado --- */
+function guardDlg(id){const g=guard(id);openDlg(`<h2>Apoderado</h2><label for="g-name">Nombre</label><input id="g-name" value="${esc(g.name)}"><label for="g-phone">Teléfono</label><input id="g-phone" value="${esc(g.phone||'')}" inputmode="tel">${dBtns()}`,
+  f=>{const n=fv(f,'g-name');if(!n){toast('Escribe el nombre');return false}g.name=n;g.phone=fv(f,'g-phone');save();render()})}
+/* --- lugar --- */
+let PD=null;
+function placeDlg(id){const p=id?place(id):null;PD={id};NP.place={name:p?.name||'',q:p?.addr||'',res:[],msg:''};renderPlaceDlg()}
+function renderPlaceDlg(){const p=PD.id?place(PD.id):null;
+  openDlg(`<h2>${p?'Editar lugar':'Agregar lugar'}</h2>${npBlock('place','Ej: Colegio San José')}
+  <p class="note">${p?'Para cambiar solo el nombre, toca Guardar. Para cambiar la dirección, búscala y toca un resultado.':'Busca la dirección y toca el resultado correcto.'}</p>${dBtns()}`,
+  ()=>{const n=NP.place;if(!n.name.trim()){toast('Escribe el nombre del lugar');return false}
+    if(p){p.name=n.name.trim();save();render();return}
+    if(!n.q.trim()){toast('Escribe la dirección');return false}
+    S.places.push(npMake('place',null));save();render();locateMissing()})}
+function npChosen(w,r){
+  if(w==='place'){const p=PD.id?place(PD.id):null;const n=NP.place;
+    if(p)Object.assign(p,{name:n.name.trim()||p.name,addr:n.q.trim()||p.addr,lat:r.lat,lng:r.lng,approx:false,failed:false,found:r.label});
+    else S.places.push(npMake('place',r));
+    R=null;save();closeDlg();render();toast('Lugar guardado');return}
+  const pl=npMake(w,r);S.places.push(pl);KD[w]=pl.id;delete NP[w];save();renderKidDlg();
+}
+/* ================= PAGOS ================= */
+const G={token:null,exp:0,busy:false};
+let unlocked=0,pinFails=0,pinWaitUntil=0,lockTimer=null;
+const isUnlocked=()=>unlocked&&Date.now()-unlocked<5*60000;
+function touchUnlock(){if(unlocked){unlocked=Date.now();clearTimeout(lockTimer);lockTimer=setTimeout(lock,5*60000)}}
+function lock(){unlocked=0;G.token=null;if(S.role==='driver'&&S.tab==='pagos')renderDriver()}
+async function pinHash(pin,salt){return hex(await sha('furgon-pin:'+salt+':'+pin),32)}
+function pinView(){
+  if(!S.pin)return `<section class="card pinbox"><h2>Crea el PIN de Pagos</h2><p class="note">Pagos queda protegido con un PIN de 4 números. Así un ayudante puede usar la ruta y los niños sin ver los cobros.</p>
+  <form id="f-pinnew"><label for="pin1">PIN nuevo (4 números)</label><input id="pin1" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required>
+  <label for="pin2">Repite el PIN</label><input id="pin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required><button class="big">Crear PIN</button></form></section>`;
+  const wait=Math.ceil((pinWaitUntil-Date.now())/1000);
+  return `<section class="card pinbox"><h2>Pagos</h2><p class="note">Ingresa el PIN de 4 números.</p>
+  <form id="f-pin"><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required aria-label="PIN" ${wait>0?'disabled':''}>
+  <button class="big" ${wait>0?'disabled':''}>Entrar</button>${wait>0?`<p class="warn">Demasiados intentos. Espera ${wait} s.</p>`:''}</form>
+  <p class="note"><button class="link" id="pinforgot">Olvidé el PIN</button></p></section>`;
+}
+const fee=g=>{const ks=famKids(g),sub=ks.reduce((a,k)=>a+(+k.price||0),0),n=ks.length,d=n>=3?+S.cfg.d3||0:n===2?+S.cfg.d2||0:0;return{sub,d,n,total:Math.round(sub*(1-d/100))}};
+function accrue(){
+  const t=today();let ch=false;
+  for(const g of S.guards){if(!g.billFrom)continue;
+    for(let i=0;i<600;i++){const d=addMonths(g.billFrom,i);if(d>t)break;const m=d.slice(0,7);
+      if(S.cfg.skip.includes(+m.slice(5,7))||S.charges.some(c=>c.gid===g.id&&c.auto&&c.m===m))continue;
+      const f=fee(g);if(!f.total)continue;
+      S.charges.push({id:uid(),gid:g.id,auto:1,m,date:d,amt:f.total,note:'Mensualidad '+mTxt(m)+(f.d?` (${f.d}% dcto.)`:'')});ch=true}}
+  if(ch)save();
+}
+const charged=g=>S.charges.filter(c=>c.gid===g.id&&!c.void).reduce((a,c)=>a+c.amt,0);
+const paidBy=g=>S.pays.filter(p=>p.gid===g.id).reduce((a,p)=>a+p.amt,0);
+const bal=g=>charged(g)-paidBy(g);
+function nextCharge(g){if(!g.billFrom)return null;const t=today();for(let i=0;i<600;i++){const d=addMonths(g.billFrom,i);if(d>t&&!S.cfg.skip.includes(+d.slice(5,7)))return d}return null}
+const mailLine=(m,name)=>`Se recibió un pago del apoderado: ${esc(name)}, por el monto: ${clp(m.amt)}, en la fecha: ${dTxt(m.date)}`;
+const BANKS=['BancoEstado','Banco Estado','Santander','BCI','Banco de Chile','Banchile','Scotiabank','Itaú','Itau','Falabella','Ripley','Security','BICE','Consorcio','Internacional','Coopeuch','Mercado Pago','Tenpo','MACH','Copec Pay','Prepago Los Héroes'];
+function parseMail(txt){
+  const t=String(txt).replace(/\r/g,'');let amt=0,payer='';
+  for(const r of[/monto(?:\s+(?:transferido|recibido|de\s+la\s+transferencia|abonado|total))?\s*[:\-|]?\s*\$?\s*(\d{1,3}(?:\.\d{3})+|\d{3,})/i,/\$\s?(\d{1,3}(?:\.\d{3})+|\d{4,})/,/(?:CLP|pesos)\s*\$?\s*(\d{1,3}(?:\.\d{3})+|\d{4,})/i]){const m=t.match(r);if(m){amt=parseInt(m[1].replace(/\./g,''),10);if(amt>0)break}}
+  const bad=s=>!s||BANKS.some(b=>norm(s).includes(norm(b)))||/@|notifica|no.?reply|banco/i.test(s);
+  for(const r of[/nombre(?:\s+(?:del?\s+)?(?:origen|remitente|titular|ordenante|cliente|emisor))?\s*[:\-|]\s*([^\n]{3,60})/i,/(?:remitente|ordenante|originador|de parte de|enviad[oa] por|transferencia de|realizada por)\s*[:\-|]?\s*([^\n]{3,60})/i,/(?:^|\n)\s*de\s*[:\-|]\s*([^\n<]{3,60})/i,/([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){1,3})\s+te\s+(?:ha\s+)?(?:transferido|enviado|realizado|hecho)/]){
+    const m=t.match(r);if(m){const p=m[1].replace(/\s+(rut|cuenta|banco|monto|n[uú]mero)\b.*$/i,'').trim().replace(/[\s.,;:|]+$/,'').trim();if(!bad(p)){payer=p;break}}}
+  const bank=(BANKS.find(b=>norm(t).includes(norm(b)))||'').replace('Banco Estado','BancoEstado');
+  return{amt,payer,bank};
+}
+function guess(m){
+  // Sugerencia (nunca se confirma sola): nombre de quien paga, nombres recordados, nombre del niño en el mensaje y monto.
+  const sp=s=>' '+norm(s).replace(/[^a-z0-9]+/g,' ')+' ',stop=['apoderado','apoderada','del','los','las','de','la'];
+  const who=sp(m.payer||m.text),msg=sp(String(m.text||'').split(m.payer||'\u0000').join(' ')+' '+(m.subj||''));let best=null;
+  for(const g of S.guards){let sc=0;
+    const toks=new Set(norm(g.name).split(/[^a-z]+/).filter(w=>w.length>=3&&!stop.includes(w)));
+    toks.forEach(w=>{if(who.includes(' '+w+' '))sc+=1});
+    if(m.payer&&(g.alias||[]).some(a=>norm(a)===norm(m.payer)))sc+=5;
+    famKids(g).forEach(k=>{const w=norm(first(k.name));if(w.length>=3&&msg.includes(' '+w+' '))sc+=2});
+    if(m.amt&&(m.amt===fee(g).total||m.amt===bal(g)))sc+=1;
+    if(sc>=2&&(!best||sc>best.sc))best={id:g.id,sc}}
+  return best?.id||'';
+}
+function mailCard(m,{withSelect,gid}={}){
+  const name=m.status==='ok'?(guard(m.gid)?.name||m.payer):(m.payer||'(nombre no indicado en el correo)'),sug=withSelect?guess(m):'';
+  return `<div class="mail ${m.status==='ok'?'ok':''}"><p>${mailLine(m,name)}</p>
+  <small>${m.status==='ok'?'Confirmado':'Por confirmar'}${m.bank?' · '+esc(m.bank):''}${m.subj?' · '+esc(m.subj):''}${m.src==='pegado'?' · pegado a mano':''}</small>
+  ${m.text?`<details><summary class="note">Ver correo</summary><pre>${esc(m.text)}</pre></details>`:''}
+  ${withSelect?`<label>¿De qué apoderado es este pago?</label><select data-mg="${m.id}"><option value="">Elegir apoderado…</option>${S.guards.map(g=>`<option value="${g.id}" ${g.id===(gid||sug)?'selected':''}>${esc(g.name)}${g.id===sug?' (sugerido)':''}</option>`).join('')}</select>
+  ${m.payer?`<label class="chk"><input type="checkbox" data-ma="${m.id}" checked>Recordar “${esc(m.payer)}” para este apoderado</label>`:''}
+  <div class="two"><button class="go sm" data-mconf="${m.id}">Confirmar pago</button><button class="ghost sm" data-mdis="${m.id}">No es del furgón</button></div>`:''}</div>`;
+}
+function pagosView(){
+  if(!isUnlocked())return pinView();
+  accrue();
+  const pend=S.mails.filter(m=>m.status==='nuevo').sort((a,b)=>b.date.localeCompare(a.date));
+  const owe=S.guards.filter(g=>bal(g)>0),totOwe=owe.reduce((a,g)=>a+bal(g),0),monthly=S.guards.reduce((a,g)=>a+fee(g).total,0);
+  const gs=[...S.guards].sort((a,b)=>bal(b)-bal(a)||a.name.localeCompare(b.name));
+  return `<div class="col">
+  <section class="card"><div class="row"><h2>Pagos</h2><button class="ghost sm" id="lock">🔒 Bloquear</button></div>
+  <div class="sum"><div><b class="${totOwe?'red':''}">${clp(totOwe)}</b>deuda total</div><div><b class="${owe.length?'red':''}">${owe.length}</b>${owe.length===1?'apoderado con deuda':'apoderados con deuda'}</div><div><b>${clp(monthly)}</b>cobro mensual total</div><div><b>${pend.length}</b>pagos por confirmar</div></div></section>
+  ${pend.length?`<section class="card"><h2>Pagos recibidos por confirmar</h2><p class="note">Se leyeron del correo. Nada se descuenta hasta que tú confirmes a qué apoderado corresponde.</p>${pend.map(m=>mailCard(m,{withSelect:true})).join('')}</section>`:''}
+  <section class="card"><h2>Apoderados</h2><p class="note">En rojo: quien tiene deuda. El cobro mensual se suma solo cada mes en la fecha que asignes.</p>
+  ${gs.map(g=>{const b=bal(g),f=fee(g),ks=famKids(g),nx=nextCharge(g),okM=S.mails.filter(m=>m.status==='ok'&&m.gid===g.id).sort((a,c)=>c.date.localeCompare(a.date)).slice(0,3),sugM=pend.filter(m=>guess(m)===g.id);
+    return `<div class="pg ${b>0?'debt':''}"><div class="row"><h3 class="${b>0?'red':''}">${esc(g.name)}</h3><span class="pill ${b>0?'bad':b<0?'fav':'ok'}">${b>0?'Debe '+clp(b):b<0?'A favor '+clp(-b):'Al día'}</span></div>
+    <div>Niño${ks.length===1?'':'s'}: ${ks.map(k=>`${esc(k.name)} (${clp(k.price)})`).join(', ')||'—'}</div>
+    <div>Cobro mensual: <b>${clp(f.total)}</b>${f.d?` <span class="note">(${f.d}% de descuento por ${f.n} niños; sin descuento ${clp(f.sub)})</span>`:''}</div>
+    ${g.billFrom?`<div class="note" style="margin:2px 0 0">Se cobra el día ${+g.billFrom.slice(8,10)} de cada mes desde el ${dTxt(g.billFrom)}${nx?' · próximo cobro: '+dTxt(nx):''}</div>`:'<div class="warn">Sin fecha de cobro: asígnala para que la deuda se actualice sola.</div>'}
+    ${b>0&&sugM.length?sugM.map(m=>mailCard(m,{withSelect:true,gid:g.id})).join(''):''}
+    ${okM.map(m=>mailCard(m)).join('')}
+    <div class="btns"><button class="sm" data-bill="${g.id}">Fecha de cobro</button><button class="sm ghost" data-pay="${g.id}">Registrar pago</button><button class="sm ghost" data-debt="${g.id}">Agregar deuda</button><button class="sm ghost" data-prices="${g.id}">Precios</button><button class="sm ghost" data-mov="${g.id}">Movimientos</button></div></div>`}).join('')||'<p class="note">Agrega niños y apoderados en “Niños y lugares”.</p>'}
+  </section>
+  ${mailSection()}
+  <section class="card"><h2>Precios y descuentos</h2>
+  <form id="f-cfg"><label for="c-base">Precio base por niño (para niños nuevos)</label><input id="c-base" type="number" min="0" step="500" value="${+S.cfg.base||0}">
+  <div class="two"><div><label for="c-d2">Descuento con 2 niños (%)</label><input id="c-d2" type="number" min="0" max="100" value="${+S.cfg.d2||0}"></div><div><label for="c-d3">Con 3 o más (%)</label><input id="c-d3" type="number" min="0" max="100" value="${+S.cfg.d3||0}"></div></div>
+  <p class="note">El descuento se aplica al total mensual del apoderado según cuántos niños tiene en el furgón. El precio de cada niño se ajusta en “Precios”.</p>
+  <label>Meses sin cobro (por ejemplo, vacaciones)</label><div class="months">${MES.map((m,i)=>`<label class="chk"><input type="checkbox" data-skip="${i+1}" ${S.cfg.skip.includes(i+1)?'checked':''}>${m}</label>`).join('')}</div>
+  <button style="margin-top:12px">Guardar precios</button></form>
+  <p class="note">Los cambios de precio se aplican desde el próximo cobro; los cobros ya hechos no cambian.</p></section>
+  <section class="card"><h2>PIN de Pagos</h2><p class="note">Se pide cada vez que se entra a Pagos y se bloquea solo tras 5 minutos.</p><button class="ghost sm" id="pinchange">Cambiar PIN</button></section>
+  </div>`;
+}
+function mailSection(){
+  const dis=S.mails.filter(m=>m.status==='no');
+  const gm=IS_APP?`<p class="note">Para conectar Gmail abre la versión web en Chrome (${esc(WEB_URL)}): Google no permite iniciar sesión dentro de esta app. Aquí puedes pegar el texto del correo.</p>`
+   :!S.cfg.gid?`<p class="note">Conecta el Gmail del conductor con permiso de <b>solo lectura</b>: la app puede leer correos, pero no enviar, borrar ni cambiar nada. Primero hay que crear un “ID de cliente” gratis en Google Cloud (ver la guía que viene con la app).</p>
+     <form id="f-gid"><label for="gid">ID de cliente de Google</label><input id="gid" placeholder="123456-abc.apps.googleusercontent.com" autocomplete="off"><button style="margin-top:8px">Guardar</button></form>`
+   :`<p>${G.token?'Conectado (solo lectura).':'Toca para revisar el correo. La primera vez Google pide permiso.'}${S.cfg.lastMail?` Última revisión: ${dTxt(S.cfg.lastMail.slice(0,10))} ${S.cfg.lastMail.slice(11,16)}.`:''}</p>
+     <button id="gcheck" ${G.busy?'disabled':''}>${G.busy?'Revisando…':'Revisar correo ahora'}</button> <button class="link" id="gidreset">Cambiar ID de cliente</button>`;
+  return `<section class="card"><h2>Correo del conductor</h2>${gm}
+  <details style="margin-top:10px"><summary><b>Pegar un correo a mano</b></summary><p class="note">Copia el texto completo del comprobante de transferencia y pégalo aquí.</p>
+  <textarea id="paste" placeholder="Comprobante de transferencia…"></textarea><button class="sm" id="parse" style="margin-top:8px">Leer pago</button></details>
+  ${dis.length?`<details style="margin-top:10px"><summary class="note">Correos descartados (${dis.length})</summary>${dis.map(m=>`<div class="item"><span class="note">${mailLine(m,m.payer||'—')}</span><button class="link" data-mundo="${m.id}">Recuperar</button></div>`).join('')}</details>`:''}</section>`;
+}
+function addMail(m){
+  if(S.mails.some(x=>x.id===m.id))return false;
+  S.mails.push(m);return true;
+}
+/* --- Gmail, solo lectura --- */
+function loadGIS(){return new Promise((ok,ko)=>{if(window.google?.accounts?.oauth2)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;s.onerror=()=>ko(new Error('No se pudo cargar el inicio de sesión de Google'));document.head.appendChild(s)})}
+async function gToken(){
+  if(G.token&&G.exp>Date.now()+60000)return G.token;await loadGIS();
+  return new Promise((ok,ko)=>{const c=google.accounts.oauth2.initTokenClient({client_id:S.cfg.gid,scope:'https://www.googleapis.com/auth/gmail.readonly',
+    callback:r=>{if(r.error)ko(new Error(r.error_description||r.error));else{G.token=r.access_token;G.exp=Date.now()+r.expires_in*1000;ok(G.token)}},error_callback:e=>ko(new Error(e?.type==='popup_closed'?'Ventana cerrada':e?.message||'Permiso cancelado'))});
+    c.requestAccessToken()});
+}
+function b64u(s){const bin=atob(s.replace(/-/g,'+').replace(/_/g,'/'));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)))}
+function htmlText(h){const d=new DOMParser().parseFromString(h.replace(/<\/(td|th)>/gi,' : </$1>').replace(/<(br|\/p|\/div|\/tr|\/li|\/h\d)[^>]*>/gi,'$&\n'),'text/html');d.querySelectorAll('style,script').forEach(x=>x.remove());return(d.body?.textContent||'').replace(/[ \t ]+/g,' ').replace(/ :\s*:/g,' :').replace(/\n\s*\n+/g,'\n').trim()}
+function bodyOf(p){let plain='',html='';(function walk(x){if(!x)return;if(x.mimeType==='text/plain'&&x.body?.data)plain+=b64u(x.body.data)+'\n';else if(x.mimeType==='text/html'&&x.body?.data)html+=b64u(x.body.data);(x.parts||[]).forEach(walk)})(p);return plain.trim()?plain:htmlText(html)}
+async function gmailCheck(){
+  if(G.busy)return;G.busy=true;renderDriver();let added=0;
+  try{const tok=await gToken(),H={Authorization:'Bearer '+tok};
+    const q=S.cfg.gq||'newer_than:60d {transferencia transferido "pago recibido" abono depósito deposito comprobante}';
+    const l=await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=40&q='+encodeURIComponent(q),{headers:H});
+    if(l.status===401){G.token=null;throw new Error('La sesión de Google venció. Toca de nuevo.')}if(!l.ok)throw new Error('Gmail respondió '+l.status);
+    for(const it of(await l.json()).messages||[]){
+      if(S.mails.some(x=>x.id===it.id))continue;
+      const r=await fetch(`https://gmail.googleapis.com/gmail/v1/users/me/messages/${it.id}?format=full`,{headers:H});if(!r.ok)continue;const msg=await r.json();
+      const hd=n=>(msg.payload?.headers||[]).find(h=>h.name.toLowerCase()===n)?.value||'';
+      const text=bodyOf(msg.payload).slice(0,2500),subj=hd('subject'),p=parseMail(subj+'\n'+text);
+      const date=ymd(new Date(+msg.internalDate||Date.now()));
+      if(p.amt>0){addMail({id:it.id,src:'gmail',date,from:hd('from'),subj,text,...p,status:'nuevo'});added++}
+      else addMail({id:it.id,src:'gmail',date,status:'skip'});
+    }
+    const d=new Date();S.cfg.lastMail=`${ymd(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;save();
+    toast(added?`${added} pago${added===1?'':'s'} nuevo${added===1?'':'s'} por confirmar`:'No hay pagos nuevos en el correo');
+  }catch(e){toast(e.message||'No se pudo revisar el correo',5000)}
+  G.busy=false;renderDriver();
+}
+
+/* ================= apoderado ================= */
+const P={K:null,kk:null,es:null,head:null,ent:null,timer:null};
 function parentView(){return `<div class="grid"><div class="map" id="pmap"></div><section class="card"><h2>${esc(S.follow.name||'Tu hijo')}</h2><div id="pinfo"><p class="status">Conectando…</p></div>
-  <p class="note">El furgón aparece en el mapa mientras el conductor está en viaje. Fuera del viaje su ubicación es privada.</p>
+  <p class="note">Ves solo tu casa, el colegio y el furgón. El furgón aparece únicamente mientras el conductor tiene el viaje iniciado.</p>
   <p class="note">Código: <span class="code">${esc(S.follow.code)}</span></p></section></div>`}
 function pInfo(){
-  const d=P.data,nm=esc(S.follow.name||'Tu hijo');
-  if(!d)return `<p class="status">Esperando al furgón</p><p class="note">Aún no hay viaje en curso. Esta pantalla se actualiza sola.</p>`;
-  if(!d.on)return `<p class="status">Furgón sin viaje activo</p><p class="note">Último aviso ${agoTxt(Date.now()-d.t)}.</p>`;
-  const k=d.k?.[P.tok],stale=Date.now()-d.t>60000;
-  const head=!k?`<p class="status">Furgón en viaje</p>`:k.s==='up'?`<p class="status" style="color:var(--grn)">${nm} va en el furgón</p><p>Llega a ${esc(d.d?.name||'destino')} en unos ${minTxt(k.e)}.</p>`:k.s==='no'?`<p class="status">${nm} marcado como ausente</p>`:`<p class="status">Llega en unos ${minTxt(k.e)}</p><p>El furgón viene en camino a recoger a ${nm}.</p>`;
-  return head+`<p class="live ${stale?'':'on'}"><i></i>${stale?'<span class="warn">Sin señal del furgón '+agoTxt(Date.now()-d.t)+'</span>':'Ubicación en vivo · '+agoTxt(Date.now()-d.t)}</p>`;
+  const h=P.head,e=P.ent,nm=esc(S.follow.name||'Tu hijo');
+  if(!h)return `<p class="status">Esperando al furgón</p><p class="note">Aún no hay viaje en curso. Esta pantalla se actualiza sola.</p>`;
+  if(!h.on)return `<p class="status">Sin viaje en curso</p><p class="note">La ubicación del furgón es privada fuera del viaje. Último aviso ${agoTxt(Date.now()-h.t)}.</p>`;
+  const stale=Date.now()-h.t>60000;let head;
+  if(!e||!e.in)head=`<p class="status">Furgón en viaje</p><p>${nm} no va en este recorrido.</p>`;
+  else if(e.s==='up')head=`<p class="status" style="color:var(--grn)">${nm} va en el furgón</p><p>Llega a ${esc(e.to)} en unos ${minTxt(e.e)}.</p>`;
+  else if(e.s==='off')head=`<p class="status" style="color:var(--grn)">${nm} llegó a ${esc(e.to)}</p>`;
+  else if(e.s==='no')head=`<p class="status">${nm} marcado como ausente</p>`;
+  else head=`<p class="status">Llega en unos ${minTxt(e.e)}</p><p>El furgón viene a recoger a ${nm} en ${esc(e.from)}.</p>`;
+  return head+`<p class="live ${stale?'':'on'}"><i></i>${stale?'<span class="warn">Sin señal del furgón '+agoTxt(Date.now()-h.t)+'</span>':'Ubicación en vivo · '+agoTxt(Date.now()-h.t)}</p>`;
 }
 async function follow(){
-  const raw=S.follow.code.replace(/[^A-Z0-9]/gi,'').toUpperCase();if(raw.length<16){S.role=null;save();render();return toast('Código incompleto')}
-  P.tok=raw.slice(12);P.K=await keysFor(raw.slice(0,12));
-  P.es?.close();P.es=new EventSource(`${NTFY}/${P.K.topic}/sse?since=10m`);
-  P.es.onmessage=async ev=>{try{const j=JSON.parse(ev.data);if(j.event&&j.event!=='message')return;const d=await unseal(P.K,j.message);if(P.data&&d.t<P.data.t)return;
-    const prev=P.data?.k?.[P.tok]?.s,now=d.k?.[P.tok]?.s,nm=S.follow.name||'Tu hijo';
-    if(P.data&&prev!==now){if(now==='up')toast(nm+' subió al furgón');else if(now==='no')toast(nm+' fue marcado como ausente')}
-    if(P.data&&P.data.on&&!d.on)toast('El furgón terminó su recorrido');
-    P.data=d;P.rx=Date.now();liveParent()}catch(e){}};
+  const raw=S.follow.code.replace(/[^A-Z0-9]/gi,'').toUpperCase();
+  if(raw.length!==20){S.role=null;save();render();return toast('Código incompleto: son 20 letras y números')}
+  P.K=await tripKeys(raw.slice(0,12));P.kk=await kidKeys(raw.slice(0,12),raw.slice(12));
+  P.es?.close();P.es=new EventSource(`${NTFY}/${P.K.topic}/sse?since=5m`);
+  P.es.onmessage=async ev=>{try{const j=JSON.parse(ev.data);if(j.event&&j.event!=='message')return;const o=JSON.parse(j.message);
+    if(!P.head||o.t>=P.head.t){const h=await unseal(P.K.key,o.v),was=P.head;P.head=h;if(was&&was.on&&!h.on)toast('El furgón terminó el recorrido')}
+    const b=o.k?.[P.kk.id];
+    if(b){const e=await unseal(P.kk.key,b);if(!P.ent||e.t>=P.ent.t){const nm=S.follow.name||'Tu hijo',prev=P.ent?.s;
+      if(P.ent&&prev!==e.s){if(e.s==='up')toast(nm+' subió al furgón',5000);else if(e.s==='off')toast(nm+' llegó a '+e.to,5000);else if(e.s==='no')toast(nm+' fue marcado como ausente',5000);navigator.vibrate?.(200)}
+      P.ent=e;const info={h:e.h,c:e.c};if(JSON.stringify(info)!==JSON.stringify(S.follow.info)){S.follow.info=info;save();drawParentPlaces()}}}
+    liveParent()}catch(err){}};
   clearInterval(P.timer);P.timer=setInterval(liveParent,5000);
 }
-function liveParent(){if(S.role!=='parent')return;const el=$('#pinfo');if(el)el.innerHTML=pInfo();if(!M)return;const d=P.data;
-  if(d&&d.on&&d.v){if(!M.fitted){M.fitted=true;M.follow=false;M.map.fitBounds([[d.v[0],d.v[1]],[DEST.lat,DEST.lng]],{padding:[50,50],maxZoom:16,animate:false})}placeVan({lat:d.v[0],lng:d.v[1],acc:d.v[2]})}else hideVan()}
-function renderParent(){$('#main').innerHTML=parentView();mkMap($('#pmap'));M.follow=true;liveParent();if(!P.es)follow()}
+function drawParentPlaces(){
+  if(!M)return;(M.pp||[]).forEach(m=>m.remove());M.pp=[];const i=S.follow.info||{},b=[];
+  if(i.h){M.pp.push(L.marker([i.h[0],i.h[1]],{icon:L.divIcon({className:'',html:HOUSE,iconSize:[34,34],iconAnchor:[17,17]})}).addTo(M.map).bindTooltip(esc(i.h[2]||'Casa'),{permanent:true,direction:'right',offset:[16,0],className:'lbl'}));b.push([i.h[0],i.h[1]])}
+  if(i.c){M.pp.push(L.marker([i.c[0],i.c[1]],{icon:L.divIcon({className:'',html:SCHOOL,iconSize:[34,34],iconAnchor:[17,17]})}).addTo(M.map).bindTooltip(esc(i.c[2]||'Colegio'),{permanent:true,direction:'right',offset:[16,0],className:'lbl'}));b.push([i.c[0],i.c[1]])}
+  if(b.length&&!M.fitted)fit(b);
+}
+function liveParent(){
+  if(S.role!=='parent')return;const el=$('#pinfo');if(el)el.innerHTML=pInfo();if(!M)return;const h=P.head;
+  // El furgón solo se muestra con viaje iniciado y señal de los últimos 10 minutos.
+  if(h&&h.on&&h.v&&Date.now()-h.t<600000){
+    if(!M.fitted){M.fitted=true;M.follow=false;const i=S.follow.info||{},b=[[h.v[0],h.v[1]]];if(i.h)b.push([i.h[0],i.h[1]]);if(i.c)b.push([i.c[0],i.c[1]]);fit(b)}
+    placeVan({lat:h.v[0],lng:h.v[1],acc:h.v[2]})}
+  else hideVan();
+}
+function renderParent(){$('#main').innerHTML=parentView();mkMap($('#pmap'));M.follow=false;drawParentPlaces();liveParent();if(!P.es)follow()}
 
+/* ================= render general ================= */
 function render(){
   $('#prof').hidden=!S.role;$('#sub').textContent=S.role==='driver'?'Conductor':S.role==='parent'?'Apoderado':'Rastreo del furgón en vivo';
   if(S.role!=='parent'&&P.es){P.es.close();P.es=null;clearInterval(P.timer)}
-  if(S.role==='driver')renderDriver();else if(S.role==='parent')renderParent();else{if(M){try{M.map.remove()}catch(e){}M=null}$('#main').innerHTML=startView()}
+  if(S.role==='driver')renderDriver();
+  else{$('#tabs').hidden=true;if(S.role==='parent')renderParent();else{if(M){try{M.map.remove()}catch(e){}M=null}$('#main').innerHTML=startView()}}
 }
-function addKid(k){S.kids.push({id:uid(),name:k.name,addr:k.addr,lat:k.lat,lng:k.lng,tok:rnd(4)});draftRes=[];R=null;save();toast(first(k)+' agregado a la ruta')}
+async function shareKid(k){
+  const url=linkOf(k),txt=`Sigue el furgón de ${first(k.name)} en vivo: ${url}\nCódigo: ${codeOf(k)}`;
+  if(window.Android?.share){window.Android.share(txt);return}
+  try{if(navigator.share){await navigator.share({title:'Furgón escolar',text:`Sigue el furgón de ${first(k.name)} en vivo. Código: ${codeOf(k)}`,url});return}}catch(err){if(err.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt);toast('Link copiado. Envíalo al apoderado por WhatsApp.')}catch(err){toast('Código: '+codeOf(k),8000)}
+}
+function confirmBtn(t,label){if(t.dataset.sure)return true;t.dataset.sure=1;t.textContent=label||'¿Seguro?';t.style.color='var(--red)';return false}
 
+/* ================= eventos ================= */
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t)return;const d=t.dataset;
-  if(t.id==='prof'){if(T.on||T.starting)return toast('Detén el viaje antes de cambiar de perfil');S.role=null;save();render()}
+  if(S.tab==='pagos')touchUnlock();
+  if(d.close!==undefined){closeDlg();return}
+  if(t.id==='prof'){if(T.on||T.starting)return toast('Detén el viaje antes de cambiar de perfil');S.role=null;unlocked=0;save();render()}
+  else if(d.tab){if(d.tab!=='pagos')unlocked=0;S.tab=d.tab;pickFor=null;save();renderDriver();window.scrollTo(0,0)}
+  else if(d.mode){S.mode=d.mode;R=null;save();renderDriver()}
   else if(t.id==='tripbtn'){T.on||T.starting?stopTrip():startTrip()}
   else if(d.mark){const[a,v]=d.mark.split('|');mark(a,v)}
-  else if(d.pick){pickFor=pickFor&&pickFor.id===d.pick?null:{id:d.pick};renderDriver();if(pickFor)toast('Toca en el mapa la casa del niño')}
-  else if(d.del){if(d.sure){const k=S.kids.find(x=>x.id===d.del);S.kids=S.kids.filter(x=>x.id!==d.del);R=null;save();renderDriver();toast(first(k)+' quitado de la ruta')}else{d.sure=1;t.textContent='¿Seguro?';t.style.color='var(--red)'}}
-  else if(d.res){const r=draftRes[+d.res],name=$('#k-name').value.trim();if(!name)return toast('Escribe el nombre del niño');addKid({name,addr:$('#k-addr').value.trim(),lat:r.lat,lng:r.lng});renderDriver()}
-  else if(d.share){const k=S.kids.find(x=>x.id===d.share),url=linkOf(k),txt=`Sigue el furgón de ${first(k)} en vivo: ${url}\nCódigo: ${codeOf(k)}`;
-    try{if(navigator.share){await navigator.share({title:'Furgón escolar',text:`Sigue el furgón de ${first(k)} en vivo. Código: ${codeOf(k)}`,url});return}}catch(err){if(err.name==='AbortError')return}
-    try{await navigator.clipboard.writeText(txt);toast('Link copiado. Envíalo al apoderado por WhatsApp.')}catch(err){toast('Código: '+codeOf(k))}}
+  else if(t.id==='addkid')kidDlg(null);
+  else if(d.editkid)kidDlg(d.editkid);
+  else if(d.delkid){if(!confirmBtn(t))return;const k=kidById(d.delkid);S.kids=S.kids.filter(x=>x.id!==k.id);R=null;save();renderDriver();toast(first(k.name)+' quitado')}
+  else if(d.share)shareKid(kidById(d.share));
+  else if(d.editg)guardDlg(d.editg);
+  else if(d.delg){S.guards=S.guards.filter(g=>g.id!==d.delg);save();renderDriver()}
+  else if(t.id==='addplace')placeDlg(null);
+  else if(d.editplace)placeDlg(d.editplace);
+  else if(d.delplace){S.places=S.places.filter(p=>p.id!==d.delplace);save();renderDriver()}
+  else if(d.pick){pickFor=pickFor===d.pick?null:d.pick;renderDriver();if(pickFor){toast('Toca en el mapa el lugar exacto');$('#map')?.scrollIntoView({behavior:'smooth'})}}
+  else if(d.npsearch){const w=d.npsearch,n=NP[w];if(!n.q.trim())return toast('Escribe la dirección');n.busy=true;n.msg='';rerenderDlg();
+    try{n.res=await geocode(n.q.trim());n.msg=n.res.length?'':`No la encontré. Prueba agregando la comuna, o <button type="button" class="link" data-npraw="${w}">guárdala y ubícala en el mapa después</button>.`}catch(err){n.res=[];n.msg='No se pudo buscar. Revisa tu conexión.'}
+    n.busy=false;rerenderDlg()}
+  else if(d.npres){const[w,i]=d.npres.split('|');npChosen(w,NP[w].res[+i])}
+  else if(d.npraw){const w=d.npraw;if(w==='place'){S.places.push(npMake('place',null));save();closeDlg();render();toast('Guardado. Toca “Ubicar en el mapa” para marcarlo.')}else{const pl=npMake(w,null);S.places.push(pl);KD[w]=pl.id;delete NP[w];save();renderKidDlg();toast('Guardado sin ubicar: márcalo luego en el mapa.')}}
+  /* pagos */
+  else if(t.id==='lock'){lock();toast('Pagos bloqueado')}
+  else if(t.id==='pinforgot'){openDlg(`<h2>¿Olvidaste el PIN?</h2><p>Por seguridad el PIN no se puede recuperar. Puedes crear uno nuevo, pero se <b>borran todos los datos de pagos</b> (cobros, pagos y correos). Los niños, apoderados y precios se mantienen.</p>${dBtns('Borrar pagos y crear PIN nuevo')}`,
+    ()=>{S.charges=[];S.pays=[];S.mails=[];S.pin=null;S.guards.forEach(g=>g.billFrom=null);save();renderDriver();toast('Datos de pagos borrados. Crea un PIN nuevo.')})}
+  else if(t.id==='pinchange'){openDlg(`<h2>Cambiar PIN</h2><label for="po">PIN actual</label><input id="po" type="password" inputmode="numeric" maxlength="4"><label for="pn">PIN nuevo</label><input id="pn" type="password" inputmode="numeric" maxlength="4"><label for="pn2">Repite el PIN nuevo</label><input id="pn2" type="password" inputmode="numeric" maxlength="4">${dBtns()}`,
+    async f=>{if(await pinHash(fv(f,'po'),S.pin.salt)!==S.pin.h){toast('El PIN actual no es correcto');return false}const a=fv(f,'pn');if(!/^\d{4}$/.test(a)||a!==fv(f,'pn2')){toast('El PIN nuevo debe ser de 4 números y coincidir');return false}
+      const salt=rnd(8);S.pin={salt,h:await pinHash(a,salt)};save();toast('PIN cambiado')})}
+  else if(d.bill){const g=guard(d.bill);openDlg(`<h2>Fecha de cobro · ${esc(g.name)}</h2><label for="bf">Primer cobro</label><input id="bf" type="date" value="${g.billFrom||today()}">
+    <p class="note">Ese día se suma el cobro mensual (${clp(fee(g).total)}) y luego se repite solo, el mismo día de cada mes. Si la fecha ya pasó, se suman también los meses transcurridos.</p>${dBtns()}`,
+    f=>{const v=fv(f,'bf');if(!/^\d{4}-\d{2}-\d{2}$/.test(v)){toast('Elige una fecha');return false}g.billFrom=v;
+      S.charges.forEach(c=>{if(c.gid===g.id&&c.auto&&c.m<v.slice(0,7))c.void=1});accrue();save();renderDriver();toast('Fecha de cobro guardada')})}
+  else if(d.pay){const g=guard(d.pay),b=bal(g);openDlg(`<h2>Registrar pago · ${esc(g.name)}</h2><label for="pa">Monto</label><input id="pa" type="number" min="1" step="100" value="${b>0?b:fee(g).total}">
+    <label for="pd">Fecha</label><input id="pd" type="date" value="${today()}"><label for="pn">Nota</label><input id="pn" value="Pago en efectivo">${dBtns()}`,
+    f=>{const a=+fv(f,'pa');if(!(a>0)){toast('Escribe el monto');return false}S.pays.push({id:uid(),gid:g.id,amt:a,date:fv(f,'pd')||today(),src:'manual',note:fv(f,'pn')});save();renderDriver();toast('Pago registrado')})}
+  else if(d.debt){const g=guard(d.debt);openDlg(`<h2>Agregar deuda · ${esc(g.name)}</h2><label for="da">Monto</label><input id="da" type="number" min="1" step="100" value="${fee(g).total}">
+    <label for="dd">Fecha</label><input id="dd" type="date" value="${today()}"><label for="dn">Motivo</label><input id="dn" value="Deuda anterior">${dBtns()}`,
+    f=>{const a=+fv(f,'da');if(!(a>0)){toast('Escribe el monto');return false}S.charges.push({id:uid(),gid:g.id,amt:a,date:fv(f,'dd')||today(),note:fv(f,'dn')||'Deuda'});save();renderDriver();toast('Deuda agregada')})}
+  else if(d.prices){const g=guard(d.prices),ks=famKids(g);if(!ks.length)return toast('Este apoderado no tiene niños');openDlg(`<h2>Precios · ${esc(g.name)}</h2>${ks.map(k=>`<label for="pr-${k.id}">${esc(k.name)}</label><input id="pr-${k.id}" type="number" min="0" step="500" value="${+k.price||0}">`).join('')}
+    <p class="note">${ks.length>1?`Con ${ks.length} niños se aplica ${ks.length>=3?S.cfg.d3:S.cfg.d2}% de descuento al total.`:'Con un niño no hay descuento.'} El cambio se aplica desde el próximo cobro.</p>${dBtns()}`,
+    f=>{ks.forEach(k=>{const v=+fv(f,'pr-'+k.id);if(v>=0)k.price=v});save();renderDriver();toast('Precios guardados')})}
+  else if(d.mov){movDlg(d.mov)}
+  else if(d.void){const c=S.charges.find(x=>x.id===d.void);c.void=c.void?0:1;save();movDlg(c.gid);renderDriver()}
+  else if(d.delpay){if(!confirmBtn(t,'¿Quitar?'))return;const p=S.pays.find(x=>x.id===d.delpay);S.pays=S.pays.filter(x=>x!==p);const m=S.mails.find(x=>x.id===p.mailId);if(m){m.status='nuevo';delete m.gid}save();movDlg(p.gid);renderDriver()}
+  else if(d.delalias){const[gid,i]=d.delalias.split('|');guard(gid).alias.splice(+i,1);save();movDlg(gid)}
+  else if(d.mconf){const m=S.mails.find(x=>x.id===d.mconf),sel=t.closest('.mail').querySelector('[data-mg]'),gid=sel?.value;
+    if(!gid)return toast('Elige a qué apoderado corresponde el pago');const g=guard(gid);
+    if(!confirmBtn(t,`¿Confirmar ${clp(m.amt)} de ${first(g.name)}?`))return;
+    S.pays.push({id:uid(),gid,amt:m.amt,date:m.date,src:m.src==='gmail'?'correo':'pegado',mailId:m.id,note:m.subj||'Pago por transferencia'});m.status='ok';m.gid=gid;
+    const al=t.closest('.mail').querySelector('[data-ma]');if(al?.checked&&m.payer&&!(g.alias||[]).some(a=>norm(a)===norm(m.payer)))(g.alias=g.alias||[]).push(m.payer);
+    save();renderDriver();toast('Pago confirmado para '+g.name)}
+  else if(d.mdis){const m=S.mails.find(x=>x.id===d.mdis);m.status='no';save();renderDriver();toast('Correo descartado')}
+  else if(d.mundo){const m=S.mails.find(x=>x.id===d.mundo);m.status='nuevo';save();renderDriver()}
+  else if(t.id==='gcheck')gmailCheck();
+  else if(t.id==='gidreset'){S.cfg.gid='';G.token=null;save();renderDriver()}
+  else if(t.id==='parse'){const txt=$('#paste').value.trim();if(!txt)return toast('Pega primero el texto del correo');const p=parseMail(txt);
+    if(!p.amt)return toast('No encontré un monto en el texto. Revisa que esté el comprobante completo.',5000);
+    const id='p'+hex(await sha(txt),8);if(!addMail({id,src:'pegado',date:today(),from:'',subj:'',text:txt.slice(0,2500),...p,status:'nuevo'}))return toast('Ese correo ya estaba cargado');
+    save();renderDriver();toast('Pago leído: confírmalo arriba');window.scrollTo(0,0)}
 });
+function movDlg(gid){const g=guard(gid);
+  const rows=[...S.charges.filter(c=>c.gid===gid).map(c=>({d:c.date,html:`<tr class="${c.void?'void':''}"><td>${dTxt(c.date)}</td><td>${esc(c.note)}</td><td class="n red">+${clp(c.amt)}</td><td><button type="button" class="link" data-void="${c.id}">${c.void?'Restaurar':'Anular'}</button></td></tr>`})),
+    ...S.pays.filter(p=>p.gid===gid).map(p=>({d:p.date,html:`<tr><td>${dTxt(p.date)}</td><td>Pago${p.src==='manual'?'':' ('+p.src+')'}${p.note?': '+esc(p.note):''}</td><td class="n" style="color:var(--grn)">−${clp(p.amt)}</td><td><button type="button" class="link" data-delpay="${p.id}">Quitar</button></td></tr>`}))].sort((a,b)=>b.d.localeCompare(a.d));
+  openDlg(`<h2>Movimientos · ${esc(g.name)}</h2><p>Saldo: <b class="${bal(g)>0?'red':''}">${bal(g)>0?'debe '+clp(bal(g)):bal(g)<0?'a favor '+clp(-bal(g)):'al día'}</b></p>
+  ${rows.length?`<table class="mov">${rows.map(r=>r.html).join('')}</table>`:'<p class="note">Sin movimientos todavía.</p>'}
+  ${(g.alias||[]).length?`<h3>Nombres con que transfiere</h3>${g.alias.map((a,i)=>`<div class="item"><span>${esc(a)}</span><button type="button" class="link" data-delalias="${g.id}|${i}">Quitar</button></div>`).join('')}`:''}
+  <div class="dbtn"><button type="button" data-close>Cerrar</button></div>`,null)}
+function rerenderDlg(){if(KD)renderKidDlg();else if(PD)renderPlaceDlg()}
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+  if(d.kdf&&KD)KD[d.kdf]=t.value;
+  else if(d.np){const[w,f]=d.np.split('|');if(NP[w])NP[w][f]=t.value}});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+  if(d.kd&&KD){KD[d.kd]=t.value;renderKidDlg()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.np?.endsWith('|q')){e.preventDefault();document.querySelector(`[data-npsearch="${e.target.dataset.np.split('|')[0]}"]`)?.click()}});
 document.addEventListener('submit',async e=>{const id=e.target.id;e.preventDefault();
-  if(id==='f-driver'){S.role='driver';save();render();locateMissing()}
-  else if(id==='f-parent'){S.role='parent';S.follow={code:$('#code').value.trim(),name:''};save();P.es=null;render()}
-  else if(id==='f-kid'){const q=$('#k-addr').value.trim(),name=$('#k-name').value.trim();if(!q||!name)return;
-    try{draftRes=await geocode(q+(/santiago|chile/i.test(q)?'':', Región Metropolitana, Chile'))}catch(err){draftRes=[];toast('No se pudo buscar. Revisa tu conexión.')}
-    if(!draftRes.length){toast('No la encontré. Prueba con la comuna, o ubícala en el mapa.');pickFor={name,addr:q};renderDriver();$('#k-name').value=name;$('#k-addr').value=q;return}
-    renderDriver();$('#k-name').value=name;$('#k-addr').value=q}
+  if(id==='dlgf'){if(!dlgSubmit)return closeDlg();const r=await dlgSubmit(e.target);if(r!==false)closeDlg();return}
+  if(id==='f-driver'){S.role='driver';S.tab=S.tab||'viaje';save();render();locateMissing()}
+  else if(id==='f-parent'){S.role='parent';S.follow={code:$('#code').value.trim(),name:'',info:null};save();P.es=null;P.head=P.ent=null;render()}
+  else if(id==='f-pinnew'){const a=$('#pin1').value.trim();if(!/^\d{4}$/.test(a))return toast('El PIN debe tener 4 números');if(a!==$('#pin2').value.trim())return toast('Los PIN no coinciden');
+    const salt=rnd(8);S.pin={salt,h:await pinHash(a,salt)};save();unlocked=Date.now();touchUnlock();renderDriver();toast('PIN creado. Guárdalo bien.')}
+  else if(id==='f-pin'){if(Date.now()<pinWaitUntil)return;const v=$('#pin').value.trim();
+    if(await pinHash(v,S.pin.salt)===S.pin.h){pinFails=0;unlocked=Date.now();touchUnlock();renderDriver()}
+    else{pinFails++;if(pinFails>=5){pinFails=0;pinWaitUntil=Date.now()+30000;setTimeout(()=>{if(S.tab==='pagos')renderDriver()},30500)}renderDriver();toast('PIN incorrecto');$('#pin')?.focus()}}
+  else if(id==='f-cfg'){S.cfg.base=Math.max(0,+$('#c-base').value||0);S.cfg.d2=Math.min(100,Math.max(0,+$('#c-d2').value||0));S.cfg.d3=Math.min(100,Math.max(0,+$('#c-d3').value||0));
+    S.cfg.skip=[...document.querySelectorAll('[data-skip]')].filter(x=>x.checked).map(x=>+x.dataset.skip);save();renderDriver();toast('Precios guardados')}
+  else if(id==='f-gid'){const v=$('#gid').value.trim();if(!/\.apps\.googleusercontent\.com$/.test(v))return toast('Ese no parece un ID de cliente de Google (termina en .apps.googleusercontent.com)',5000);S.cfg.gid=v;save();renderDriver()}
 });
-if('serviceWorker' in navigator&&isSecureContext&&location.hostname!=='appassets.androidplatform.net')navigator.serviceWorker.register('sw.js').catch(()=>{});
+dlg.addEventListener('close',()=>{dlgSubmit=null;KD=null;PD=null});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&unlocked&&!G.busy){unlocked=0;if(S.tab==='pagos')renderDriver()}});
+if('serviceWorker' in navigator&&isSecureContext&&!IS_APP)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(S.role==='driver'&&S.tab==='pagos')S.tab='viaje';
 render();if(S.role==='driver')locateMissing();
 }
 </script>

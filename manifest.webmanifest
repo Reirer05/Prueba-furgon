@@ -1,7 +1,7 @@
 {
  "name": "Furgón escolar",
  "short_name": "Furgón",
- "description": "Cobros, ruta y viaje del furgón escolar.",
+ "description": "Ruta, viaje en vivo, niños, apoderados y pagos del furgón escolar.",
  "lang": "es-CL",
  "start_url": "./",
  "scope": "./",
